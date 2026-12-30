@@ -1,4 +1,9 @@
-import MettaHyperonFull.Proofs.CaptureAvoidingFreshening
+-- SPDX-License-Identifier: Apache-2.0
+
+module
+
+public import Std.Data.String.ToNat
+public import MettaHyperonFull.Proofs.CaptureAvoidingFreshening
 
 /-!
 # Capture-avoiding type-inference candidates
@@ -14,6 +19,8 @@ remain alpha-renamings of their annotations, contain no initially forbidden
 name, and cannot share a private variable with the argument candidates against
 which they are matched.
 -/
+
+@[expose] public section
 
 namespace Metta.Minimal
 open Metta
@@ -248,7 +255,7 @@ theorem freshenTypeCandidate_disjoint_from_arguments
     functionPosition functionType name hname
   exact hfresh (List.mem_append_right _ harguments)
 
-private def repeatedAnnotationArguments : List Atom :=
+def repeatedAnnotationArguments : List Atom :=
   freshenArgumentTypes ["t"] 0 [.var "t", .var "t"]
 
 /-- Capability canary: two independent argument annotations using the same

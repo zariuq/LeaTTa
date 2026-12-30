@@ -1,7 +1,9 @@
 -- SPDX-FileCopyrightText: 2026 MesTTo
 -- SPDX-License-Identifier: Apache-2.0
+module
 
-import MeTTailCore.MeTTaSyntax.Atom
+meta import MeTTailCore.Tools.ReprMatchers
+public import MeTTailCore.MeTTaSyntax.Atom
 
 /-!
 # LeaTTa atom operations and runtime profile
@@ -11,6 +13,8 @@ module. This module adds LeaTTa's numeric equivalence, builtin designators,
 meta-type classification and grounded-operation outcomes. Those operations
 are an implementation profile, not the authority for HE source judgments.
 -/
+
+@[expose] public section
 
 namespace Metta
 
@@ -47,7 +51,8 @@ end
 /-- Coarse meta-types from the current Hyperon specification. -/
 inductive MetaType where
   | atom | symbol | variable | expression | grounded | typeType | undefined | errorType
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.MetaType
+deriving instance BEq, Inhabited for _root_.Metta.MetaType
 
 /-- Runtime outcomes returned by grounded operations. -/
 inductive ReduceResult where
@@ -55,7 +60,8 @@ inductive ReduceResult where
   | noReduce : ReduceResult
   | incorrectArgument : String → ReduceResult
   | runtimeError : String → ReduceResult
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.ReduceResult
+deriving instance BEq, Inhabited for _root_.Metta.ReduceResult
 
 namespace Atom
 

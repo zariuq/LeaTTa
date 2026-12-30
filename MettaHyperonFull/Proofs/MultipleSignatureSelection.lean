@@ -1,3 +1,5 @@
+-- SPDX-License-Identifier: Apache-2.0
+
 /-
 Module: MettaHyperonFull.Proofs.MultipleSignatureSelection
 Layer: Proofs
@@ -9,9 +11,11 @@ Main exports: legacy_signature_index_keeps_only_last, ordered_selection_uses_fir
   selected_signature_owns_argument_mask, mettaEval_uses_first_applicable_signature
 Open obligations: none
 -/
-import MettaHyperonFull.Proofs.TypeSoundness
-import MettaHyperonFull.Proofs.Substitution
-import Std.Data.HashMap.Lemmas
+module
+
+public import MettaHyperonFull.Proofs.TypeSoundness
+public import MettaHyperonFull.Proofs.Substitution
+public import Std.Data.HashMap.Lemmas
 
 /-!
 # Ordered multiple-signature selection
@@ -21,24 +25,26 @@ retain the old overwrite as a negative canary and pin first-applicable selection
 retention, tuple eligibility, selected-signature masks, and the repaired observable result.
 -/
 
+@[expose] public section
+
 namespace Metta
 open Metta.Minimal
 
-private def arrowA : Atom :=
+def arrowA : Atom :=
   .expr [.sym "->", .sym "A", .sym "RA"]
 
-private def arrowB : Atom :=
+def arrowB : Atom :=
   .expr [.sym "->", .sym "B", .sym "RB"]
 
-private def applicationA : Atom :=
+def applicationA : Atom :=
   .expr [.sym "f", .sym "a"]
 
-private def multiSignatureAtoms : List Atom := [
+def multiSignatureAtoms : List Atom := [
   .expr [.sym ":", .sym "f", arrowA],
   .expr [.sym ":", .sym "f", arrowB],
   .expr [.sym ":", .sym "a", .sym "A"]]
 
-private def multiSignatureEnv : MinEnv :=
+def multiSignatureEnv : MinEnv :=
   MinEnv.ofAtomsGT multiSignatureAtoms []
 
 private theorem typePrep_empty_symbol (name : String) :
@@ -101,7 +107,7 @@ theorem ordered_selection_uses_first_applicable :
   refine ⟨⟨arrowA, [.sym "A"], .sym "RA", []⟩, ?_, rfl⟩
   exact multiSignature_selection
 
-private def reverseSignatureEnv : MinEnv :=
+def reverseSignatureEnv : MinEnv :=
   MinEnv.ofAtomsGT [
     .expr [.sym ":", .sym "f", arrowB],
     .expr [.sym ":", .sym "f", arrowA],
@@ -157,7 +163,7 @@ theorem ordered_selection_skips_failed_candidate :
     reverse_check_B_detailed, reverse_check_A_detailed,
     FunctionTypeScanOutcome.prependErrors]
 
-private def allFailedEnv : MinEnv :=
+def allFailedEnv : MinEnv :=
   MinEnv.ofAtomsGT [
     .expr [.sym ":", .sym "f", arrowA],
     .expr [.sym ":", .sym "f", arrowB],
@@ -215,7 +221,7 @@ theorem ordered_selection_retains_all_errors :
     FunctionTypeScanOutcome.prependErrors,
     TypeCheckArgsError.toFunctionTypeError]
 
-private def atomMaskEnv : MinEnv :=
+def atomMaskEnv : MinEnv :=
   MinEnv.ofAtomsGT [
     .expr [.sym ":", .sym "hold", .expr [.sym "->", .sym "Atom", .sym "Atom"]],
     .expr [.sym ":", .sym "hold", .expr [.sym "->", .sym "A", .sym "Atom"]],
@@ -260,7 +266,7 @@ theorem selected_signature_owns_argument_mask :
   · have hquoted : ((.sym "Atom" : Atom) != .sym "Atom") = false := by rfl
     simp [argMask, instantiate_nil, hquoted]
 
-private def mixedTupleEnv : MinEnv :=
+def mixedTupleEnv : MinEnv :=
   MinEnv.ofAtomsGT [
     .expr [.sym ":", .sym "f", .sym "Data"],
     .expr [.sym ":", .sym "f", arrowB],

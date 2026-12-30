@@ -17,15 +17,21 @@ Open obligations: `call-native` has no dispatch table here, so native-function a
   the equality-rule case; on fuel exhaustion, `runFuel` returns the state with no halt-versus-cutoff
   signal.
 -/
-import MettaHyperonFull.Operational.State
-import MettaHyperonFull.Core.Builtins
+module
+
+meta import MeTTailCore.Tools.ReprMatchers
+public import MettaHyperonFull.Operational.State
+public import MettaHyperonFull.Core.Builtins
+
+@[expose] public section
 
 namespace Metta
 
 /-- Labels for the rules of the small-step semantics, one per transition. -/
 inductive StepKind where
   | query | chain | addAtom | remAtom | output
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.StepKind
+deriving instance BEq, Inhabited for _root_.Metta.StepKind
 
 /-- Find all equality-rule reductions of `a` in `space`. For each rule `(= lhs rhs)` in the space,
     each unifier of `lhs` against `a` produces one reduct `instantiate b rhs`. -/

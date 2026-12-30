@@ -13,14 +13,20 @@ Trusted boundary: none
 Main exports: GroundMode, Grounding, GroundingTable, GroundingTable.lookup, callGrounded
 Open obligations: none
 -/
-import MettaHyperonFull.Core.Types
+module
+
+meta import MeTTailCore.Tools.ReprMatchers
+public import MettaHyperonFull.Core.Types
+
+@[expose] public section
 
 namespace Metta
 
 /-- Grounding modes: evaluate arguments first, or quote them literally. -/
 inductive GroundMode where
   | evalArgs | quoteArgs
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.GroundMode
+deriving instance BEq, Inhabited for _root_.Metta.GroundMode
 
 /-- Contract for an external or built-in grounded symbol. -/
 structure Grounding where

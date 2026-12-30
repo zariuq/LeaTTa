@@ -18,7 +18,9 @@ Main exports: typeMismatch_undeclared, matchType_undefined_left, matchType_undef
   numCmp_isBool, eqAtom_isBoolOrError
 Open obligations: none. Subject reduction over user-defined =-rewriting is proved in Preservation.lean.
 -/
-import MettaHyperonFull.Proofs.Basic
+module
+
+public import MettaHyperonFull.Proofs.Basic
 
 /-!
 # Metatheory: gradual type system, permissiveness and faithful error reporting
@@ -55,6 +57,8 @@ non-fabricated errors) for the gradual and grounded fragment. Subject reduction 
 `=`-rewriting, with a context-indexed typing judgment for rule variables, is proved in
 `Proofs/Preservation.lean` (`WT.subst`, `reduction_preserves_type`).
 -/
+
+@[expose] public section
 
 namespace Metta
 open Metta.Minimal
@@ -623,7 +627,7 @@ no "untyped gap": an undeclared symbol gets `%Undefined%`, an application its in
 or `%Undefined%`, never the empty set. (Proved by the generated functional-induction principle.) -/
 theorem getTypes_ne_nil (env : MinEnv) (a : Atom) : getTypes env a ≠ [] := by
   fun_induction getTypes env a <;>
-    simp_all <;> (try split) <;> simp_all <;> (try split) <;> simp_all
+    simp_all <;> split <;> simp_all <;> split <;> simp_all
 
 /-- A contiguous run of `Atom` formals accepts every corresponding argument without changing the
 private type theory or accumulating latent failures.  The theorem is index-parametric so callers

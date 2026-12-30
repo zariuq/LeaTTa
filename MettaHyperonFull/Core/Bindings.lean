@@ -18,8 +18,13 @@ Main exports: BindingRel, Bindings, Bindings.store, Bindings.restore, Bindings.e
   Bindings.hasLoop, Bindings.addValRaw, Bindings.addEqRaw
 Open obligations: none
 -/
-import MettaHyperonFull.Core.Atom
-import MettaHyperonFull.Core.Pretty
+module
+
+meta import MeTTailCore.Tools.ReprMatchers
+public import MettaHyperonFull.Core.Atom
+public import MettaHyperonFull.Core.Pretty
+
+@[expose] public section
 
 namespace Metta
 
@@ -27,7 +32,8 @@ namespace Metta
 inductive BindingRel where
   | val : VarName → Atom → BindingRel
   | eq : VarName → VarName → BindingRel
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.BindingRel
+deriving instance BEq, Inhabited for _root_.Metta.BindingRel
 
 /-- A binding set: a conjunction of variable-binding relations, comprising value bindings `$x ← a`
 and `$x = $y` aliases (Hyperon's `Bindings`, the output of matching/unification). -/
@@ -176,7 +182,7 @@ theorem eqClassAuxFast_eq (b : Bindings) (fuel : Nat) (acc : List VarName) :
       by_cases stable : eqStep b acc = acc
       · simp only [eqClassAuxFast, stable, eqClassAux]
         exact (eqClassAux_of_stable b acc stable fuel).symm
-      · simp only [eqClassAuxFast, stable, if_false, eqClassAux]
+      · simp only [eqClassAuxFast, stable, ite_false, eqClassAux]
         exact ih _
 
 /-- The executable shortcut preserves the original fuelled closure exactly. -/

@@ -16,7 +16,12 @@ Open obligations: this is a logical codec model, not the concrete PathMap byte t
   identity, live-value filtering, NewVar/VarRef prefix-extension proofs, and encoded-backend query
   refinement are stated above this layer.
 -/
-import MettaHyperonFull.Core.Atom
+module
+
+meta import MeTTailCore.Tools.ReprMatchers
+public import MettaHyperonFull.Core.Atom
+
+@[expose] public section
 
 namespace Metta
 
@@ -34,13 +39,15 @@ inductive Code where
   | gnd : Ground → Code
   | var : Nat → Code
   | expr : List Code → Code
-  deriving Repr, BEq, Inhabited
+derive_repr_matchers _root_.Metta.MorkCodec.Code
+deriving instance BEq, Inhabited for _root_.Metta.MorkCodec.Code
 
 /-- An encoded atom plus the side table used to recover source variable names. -/
 structure EncodedAtom where
   code : Code
   vars : List VarName
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.MorkCodec.EncodedAtom
+deriving instance BEq, Inhabited for _root_.Metta.MorkCodec.EncodedAtom
 
 /-- Total list lookup used by the codec model. -/
 def getAt? {α : Type} : List α → Nat → Option α

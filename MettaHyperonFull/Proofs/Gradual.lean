@@ -17,7 +17,9 @@ Main exports: Consistent, ConsistentList, Consistent.refl, Consistent.symm,
   Consistent.not_transitive, matchType_number_string_none, matchType_not_transitive
 Open obligations: none
 -/
-import MettaHyperonFull.Proofs.TypeSoundness
+module
+
+public import MettaHyperonFull.Proofs.TypeSoundness
 
 /-!
 # Metatheory: gradual type consistency
@@ -41,6 +43,8 @@ MeTTa's type compatibility is a *tolerance* relation (reflexive + symmetric, int
 preorder. That is what makes the `%Undefined%`/`Atom` escape hatch sound without collapsing the
 whole type discipline.
 -/
+
+@[expose] public section
 
 namespace Metta
 

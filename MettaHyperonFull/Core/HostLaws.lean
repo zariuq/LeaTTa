@@ -14,8 +14,12 @@ Main exports: NativeCarrier, NativeCarrierLaws, GroundingLaws
 Open obligations: concrete builtin law instances can be added beside the builtin proofs that need
   them; external callbacks should pass these law records as explicit theorem parameters.
 -/
-import MettaHyperonFull.Core.Grounding
-import MettaHyperonFull.Core.Matching
+module
+
+public import MettaHyperonFull.Core.Grounding
+public import MettaHyperonFull.Core.Matching
+
+@[expose] public section
 
 namespace Metta
 

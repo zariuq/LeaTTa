@@ -14,7 +14,12 @@ Main exports: MorkPrepared.Snapshot, MorkPrepared.PreparedQuery, MorkPrepared.sn
 Open obligations: this models the semantic contract of snapshots and prepared queries, not the
   concrete byte buffer reuse in the Rust runtime.
 -/
-import MettaHyperonFull.Core.MorkEncodedSpace
+module
+
+meta import MeTTailCore.Tools.ReprMatchers
+public import MettaHyperonFull.Core.MorkEncodedSpace
+
+@[expose] public section
 
 namespace Metta
 
@@ -23,12 +28,14 @@ namespace MorkPrepared
 /-- A read-only view of an encoded space. -/
 structure Snapshot where
   state : MorkEncodedSpace.EncodedSpace
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.MorkPrepared.Snapshot
+deriving instance BEq, Inhabited for _root_.Metta.MorkPrepared.Snapshot
 
 /-- A query whose pattern has been prepared for repeated use. -/
 structure PreparedQuery where
   pattern : Atom
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.MorkPrepared.PreparedQuery
+deriving instance BEq, Inhabited for _root_.Metta.MorkPrepared.PreparedQuery
 
 /-- Freeze the current encoded-space state for read-only querying. -/
 def snapshot (s : MorkEncodedSpace.EncodedSpace) : Snapshot :=

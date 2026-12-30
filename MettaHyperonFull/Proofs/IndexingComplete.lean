@@ -14,7 +14,9 @@ Trusted boundary: none (fully proved)
 Main exports: foldl_idx, ruleIndex_getD, ofAtomsGT_varRules, candidates_sound, candidates_complete
 Open obligations: none
 -/
-import MettaHyperonFull.Proofs.Indexing
+module
+
+public import MettaHyperonFull.Proofs.Indexing
 
 /-!
 # Metatheory: first-argument rule indexing is SOUND and COMPLETE
@@ -44,6 +46,8 @@ So first-argument indexing is **sound and complete**. Note: Hyperon's own `Space
 under-counts atoms in this same-head regime (open issue #1079); here completeness is a
 machine-checked theorem.
 -/
+
+@[expose] public section
 
 namespace Metta
 open Metta.Minimal Std

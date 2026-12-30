@@ -16,7 +16,9 @@ Main exports: WT, WTArgs, mkArrow, Grounds, WT.subst, WTArgs.subst, reduction_pr
 Open obligations: none. Preservation holds over a fixed signature, so reflective programs that
   rewrite their own :/<: facts are out of scope, as the scope note records.
 -/
-import MettaHyperonFull.Proofs.Substitution
+module
+
+public import MettaHyperonFull.Proofs.Substitution
 
 /-!
 # Metatheory: subject reduction (type preservation) for user-defined rewriting
@@ -56,6 +58,8 @@ wrote a well-typed rule."
 * The gradual wildcards `%Undefined%` and `Atom` enter through `WT.sub`, since both are universal
   supertypes under `TypeEnv.inherits`.
 -/
+
+@[expose] public section
 
 namespace Metta
 open Metta

@@ -12,7 +12,11 @@ Trusted boundary: none
 Main exports: freeVars, isGround, isGround_sym
 Open obligations: none
 -/
-import MettaHyperonFull.Core.Atom
+module
+
+public import MettaHyperonFull.Core.Atom
+
+@[expose] public section
 
 namespace Metta
 

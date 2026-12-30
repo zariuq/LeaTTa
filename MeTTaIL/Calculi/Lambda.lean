@@ -18,6 +18,9 @@ Trusted boundary: human-reviewed spec
 Main exports: Ty, Tm, shift, subst, Step, HasTy, Value, weakening, subst_hasTy, preservation, progress
 Open obligations: none
 -/
+module
+
+@[expose] public section
 
 namespace MeTTaIL.STLC
 
@@ -105,10 +108,10 @@ theorem weakening {Γ : List Ty} {t : Tm} {T : Ty}
       simp only [shift]
       by_cases hic : i < c
       · -- index below the cutoff: unchanged, and the lookup is unaffected by the later insertion.
-        rw [if_pos hic]
+        rw [ite_eq_left hic]
         exact .var (by rw [List.getElem?_insertIdx_of_lt hic]; exact hlk)
       · -- index at or above the cutoff: shifted up by one, matching the inserted slot.
-        rw [if_neg hic]
+        rw [ite_eq_right hic]
         refine .var ?_
         rw [List.getElem?_insertIdx_of_gt (by omega)]
         simpa using hlk
@@ -152,24 +155,24 @@ theorem subst_hasTy {A : Ty} : ∀ {Γ : List Ty} {t : Tm} {j : Nat} {s : Tm} {B
           simp only [subst]
           by_cases hij : i < j
           · -- below the inserted slot: the variable is unchanged and the slot does not move it.
-            rw [if_pos hij]
+            rw [ite_eq_left hij]
             rw [List.getElem?_insertIdx_of_lt hij] at hlk
             exact .var hlk
-          · rw [if_neg hij]
+          · rw [ite_eq_right hij]
             by_cases hej : i = j
             · -- exactly the inserted slot: the variable becomes `s`, whose type `A` equals `B`.
               subst hej
-              rw [if_pos rfl]
+              rw [ite_eq_left rfl]
               rw [List.getElem?_insertIdx_self] at hlk
               by_cases hlen : i ≤ Γ.length
-              · rw [if_pos hlen] at hlk
+              · rw [ite_eq_left hlen] at hlk
                 simp only [Option.some.injEq] at hlk
                 subst hlk
                 exact hs
-              · rw [if_neg hlen] at hlk
+              · rw [ite_eq_right hlen] at hlk
                 exact absurd hlk (by simp)
             · -- above the inserted slot: the variable drops by one, matching the shifted context.
-              rw [if_neg hej]
+              rw [ite_eq_right hej]
               refine .var ?_
               rw [List.getElem?_insertIdx_of_gt (by omega)] at hlk
               exact hlk

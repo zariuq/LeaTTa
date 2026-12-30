@@ -32,7 +32,11 @@ Main exports: Pred and its connectives, spatial, dia, box, poss, diaCtx, arrow, 
 Open obligations: the full 2-categorical distributive-law derivation remains outside this module; here
   the first-order spatial-behavioral fragment and its soundness are formalized.
 -/
-import MeTTaIL.Semantics.Eval
+module
+
+public import MeTTaIL.Semantics.Eval
+
+@[expose] public section
 
 namespace MeTTaIL.OSLF
 

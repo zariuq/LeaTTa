@@ -16,10 +16,14 @@ Main exports: stdGroundings, preludeSrc, preludeAtoms, stdKb, runStd, runFull, s
   evalSequential, collectImports, collectModuleRoots, runMinimalSource, oracleReport
 Open obligations: none
 -/
-import MettaHyperonFull.Minimal.Interpreter
-import MettaHyperonFull.Runtime.Parser
-import MettaHyperonFull.Core.Pretty
-import MettaHyperonFull.Core.Alpha
+module
+
+public import MettaHyperonFull.Minimal.Interpreter
+public import MettaHyperonFull.Runtime.Parser
+public import MettaHyperonFull.Core.Pretty
+public import MettaHyperonFull.Core.Alpha
+
+@[expose] public section
 
 namespace Metta.Minimal
 open Metta Metta.Runtime

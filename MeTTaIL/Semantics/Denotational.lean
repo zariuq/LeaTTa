@@ -23,8 +23,12 @@ Open obligations: instantiate this interface with the knotted-topos behaviour ob
   For cost-accounted GSLTs, instantiate the costed transition layer with phlogiston tokens, wrapped
   continuations, and resource-sufficiency proofs.
 -/
-import MeTTaIL.Semantics.Eval
-import Mathlib.Logic.Relation
+module
+
+public import MeTTaIL.Semantics.Eval
+public import Mathlib.Logic.Relation
+
+@[expose] public section
 
 namespace MeTTaIL
 namespace Denotational

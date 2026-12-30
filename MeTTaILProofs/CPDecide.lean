@@ -162,7 +162,7 @@ theorem cpj_overlap {R : List (FOTerm × FOTerm)} {l1 r1 l2 r2 lo : FOTerm} {o :
     Joinable (Rstep R) (subst θ1 r1) (repAt (subst θ1 l1) o (subst θ2 r2)) := by
   set Θ : Nat → FOTerm := fun n => if n < bound l1 then θ1 n else θ2 (n - bound l1) with hΘ
   have hΘlt : ∀ {t : FOTerm}, (∀ n ∈ varsFin t, n < bound l1) → subst Θ t = subst θ1 t := by
-    intro t ht; exact subst_vars_agree (fun n hn => by simp only [hΘ, if_pos (ht n hn)])
+    intro t ht; exact subst_vars_agree (fun n hn => by simp only [hΘ, ite_eq_left (ht n hn)])
   have hl1 : subst Θ l1 = subst θ1 l1 := hΘlt (fun _ hn => lt_bound hn)
   have hlo : subst Θ lo = subst θ1 lo := hΘlt (fun _ hn => lt_bound (subAt_varsFin_subset ho hn))
   have hr1 : subst Θ r1 = subst θ1 r1 := hΘlt (fun n hn => lt_bound (hvr1 n hn))
@@ -171,7 +171,7 @@ theorem cpj_overlap {R : List (FOTerm × FOTerm)} {l1 r1 l2 r2 lo : FOTerm} {o :
     apply subst_vars_agree
     intro n _
     show Θ (n + bound l1) = θ2 n
-    simp only [hΘ, if_neg (Nat.not_lt.mpr (Nat.le_add_left (bound l1) n)), Nat.add_sub_cancel]
+    simp only [hΘ, ite_eq_right (Nat.not_lt.mpr (Nat.le_add_left (bound l1) n)), Nat.add_sub_cancel]
   have hUnifies : Unifies Θ [(lo, shift (bound l1) l2)] := by
     intro e he; simp only [List.mem_singleton] at he; subst he
     show subst Θ lo = subst Θ (shift (bound l1) l2)

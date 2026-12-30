@@ -14,7 +14,11 @@ Main exports: distinctVarsAux, renameVars, canonicalizeVars, alphaEq, AlphaEquiv
   instance for AlphaEquivalent
 Open obligations: none
 -/
-import MettaHyperonFull.Core.Substitution
+module
+
+public import MettaHyperonFull.Core.Substitution
+
+@[expose] public section
 
 namespace Metta
 

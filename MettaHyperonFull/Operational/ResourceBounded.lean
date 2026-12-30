@@ -14,7 +14,12 @@ Trusted boundary: human-reviewed spec
 Main exports: transitionCost, affordable, debit, ResourceState, resourceStep?
 Open obligations: none
 -/
-import MettaHyperonFull.Operational.Semantics
+module
+
+meta import MeTTailCore.Tools.ReprMatchers
+public import MettaHyperonFull.Operational.Semantics
+
+@[expose] public section
 
 namespace Metta
 
@@ -30,7 +35,8 @@ def debit (tok : ResourceToken) (a : Atom) : ResourceToken := { tok with energy 
 structure ResourceState where
   state : State
   tokens : List ResourceToken
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.ResourceState
+deriving instance BEq, Inhabited for _root_.Metta.ResourceState
 
 /-- One resource-guarded step. Consumes the head input atom and debits the head token, but only if
     the token can afford the atom's syntactic cost. Returns `none` if input is empty, there are no

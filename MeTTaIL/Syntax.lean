@@ -17,6 +17,10 @@ Trusted boundary: human-reviewed spec
 Main exports: DottedPath, Cat, Label, Item, Rule, AST, Equation, Hyp, Rewrite, RewriteDecl, Presentation
 Open obligations: none
 -/
+module
+
+meta import MeTTailCore.Tools.ReprMatchers
+@[expose] public section
 
 namespace MeTTaIL
 
@@ -25,7 +29,8 @@ namespace MeTTaIL
 inductive DottedPath where
   | base (ident : String)
   | qualified (ident : String) (rest : DottedPath)
-deriving Inhabited, BEq, DecidableEq, Repr
+deriving Inhabited, BEq, DecidableEq
+derive_exposed_repr _root_.MeTTaIL.DottedPath
 
 /-- A sort / category, i.e. an arity expression. The arity language is the generating shapes closed
     under lists, exponentials (`arrow`), and products. Mirrors BNFC `Cat`

@@ -14,7 +14,12 @@ Main exports: MorkGroundedFilter.MutableGrounded, MorkGroundedFilter.LiveRef,
 Open obligations: connecting this abstract filter to concrete grounded host handles is a runtime
   integration layer.
 -/
-import MettaHyperonFull.Core.Matching
+module
+
+meta import MeTTailCore.Tools.ReprMatchers
+public import MettaHyperonFull.Core.Matching
+
+@[expose] public section
 
 namespace Metta
 
@@ -24,13 +29,15 @@ namespace MorkGroundedFilter
 structure MutableGrounded where
   id : Nat
   snapshot : Atom
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.MorkGroundedFilter.MutableGrounded
+deriving instance BEq, Inhabited for _root_.Metta.MorkGroundedFilter.MutableGrounded
 
 /-- A live-value check captured through a wildcard variable during byte-level matching. -/
 structure LiveRef where
   var : VarName
   current : Atom
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.MorkGroundedFilter.LiveRef
+deriving instance BEq, Inhabited for _root_.Metta.MorkGroundedFilter.LiveRef
 
 /-- A row passes one live-value check when the captured value equals the current value. -/
 def passesLiveRef (row : Bindings) (ref : LiveRef) : Bool :=

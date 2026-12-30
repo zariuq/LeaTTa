@@ -14,8 +14,13 @@ Main exports: MorkEncodedSpace.EncodedSpace, EncodedSpace.toSpace, EncodedSpace.
 Open obligations: concrete PathMap lookup, prepared queries, sharding, mutable grounded post-filters,
   and MM2 exec effects are later layers over this decoded-observation model.
 -/
-import MettaHyperonFull.Core.QueryBackend
-import MettaHyperonFull.Core.MorkCodec
+module
+
+meta import MeTTailCore.Tools.ReprMatchers
+public import MettaHyperonFull.Core.QueryBackend
+public import MettaHyperonFull.Core.MorkCodec
+
+@[expose] public section
 
 namespace Metta
 
@@ -24,7 +29,8 @@ namespace MorkEncodedSpace
 /-- An encoded-space state. Invalid encoded atoms decode to no observable atom. -/
 structure EncodedSpace where
   atoms : List MorkCodec.EncodedAtom
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.MorkEncodedSpace.EncodedSpace
+deriving instance BEq, Inhabited for _root_.Metta.MorkEncodedSpace.EncodedSpace
 
 namespace EncodedSpace
 

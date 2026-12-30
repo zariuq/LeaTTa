@@ -32,8 +32,12 @@ Trusted boundary: none (fully proved, no axioms beyond Mathlib's `propext`, `Cla
 Main exports: DistributiveLaw, composeMonad (Beck's theorem), idLaw (the trivial distributive law of a
   monad over the identity monad, witnessing non-vacuity)
 -/
-import Mathlib.CategoryTheory.Monad.Basic
-import Mathlib.CategoryTheory.Whiskering
+module
+
+public import Mathlib.CategoryTheory.Monad.Basic
+public import Mathlib.CategoryTheory.Whiskering
+
+@[expose] public section
 
 namespace MeTTaIL.Beck
 

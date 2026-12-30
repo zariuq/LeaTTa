@@ -14,7 +14,12 @@ Main exports: Space, Space.empty, Space.singleton, Space.insert, Space.append, S
   Space.removeOne, Space.query, Space.transform, Space.typeAssignments, Space.equalityRules
 Open obligations: none
 -/
-import MettaHyperonFull.Core.Matching
+module
+
+meta import MeTTailCore.Tools.ReprMatchers
+public import MettaHyperonFull.Core.Matching
+
+@[expose] public section
 
 namespace Metta
 
@@ -24,7 +29,8 @@ structure Space where
       match twice, as in Hyperon, which is why `removeOne` removes a single copy. The list is
       stored in insertion order, but that order is not semantically significant. -/
   atoms : List Atom
-  deriving BEq, Inhabited, Repr
+  deriving BEq, Inhabited
+derive_exposed_repr _root_.Metta.Space
 
 namespace Space
 

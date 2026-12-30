@@ -89,6 +89,6 @@ theorem cyclicResolve_x_stable (fuel : Nat) :
   | zero => rfl
   | succ fuel =>
       simp only [resolveAtom, cyclicBindingsXY_instantiate_x]
-      rw [if_pos (by decide)]
+      rw [ite_eq_left (by decide)]
 
 end Metta

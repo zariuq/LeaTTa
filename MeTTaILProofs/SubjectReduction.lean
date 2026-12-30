@@ -155,7 +155,7 @@ theorem matchPat_sexp_inv {l : Label} {ps : List AST} {t : AST} {bnds0 bnds : Li
     (hm : AST.matchPat (.sexp l ps) t bnds0 = some bnds) :
     ∃ ts, t = .sexp l ts ∧ AST.matchPatList ps ts bnds0 = some bnds := by
   obtain ⟨ts, rfl⟩ := matchPat_sexp_head hm
-  simp only [AST.matchPat, beq_self_eq_true, if_true] at hm
+  simp only [AST.matchPat, beq_self_eq_true, ite_true] at hm
   exact ⟨ts, rfl, hm⟩
 
 /-- A cons list match against a known cons subject splits into a head match and a tail match. -/

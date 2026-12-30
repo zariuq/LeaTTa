@@ -7,12 +7,22 @@ Layer: Foundation
 Purpose: Shared foundations for the PoR-weighted Cordial Miners formalization: the participant
   weight type and the rational-threshold type, used by every later layer. Generic, with no protocol
   rules, no Rholang, no MeTTaIL, and no simulation.
-Imports: Mathlib
+Imports: finite sums, finite sets, list prefixes, natural-number search, relations and gcongr
 Trusted boundary: none
 Main exports: Weight, Ratio
 Open obligations: none
 -/
-import Mathlib
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Finset.Union
+public import Mathlib.Data.List.Infix
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Logic.Relation
+public import Mathlib.Tactic.GCongr
+
+@[expose] public section
 
 namespace CordialMiners
 

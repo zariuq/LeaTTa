@@ -13,7 +13,12 @@ Main exports: MorkCompactCodec.Code, MorkCompactCodec.EncodedAtom, MorkCompactCo
 Open obligations: this models the compact variable trace. Concrete byte values and long tags remain
   below this proof-facing representation.
 -/
-import MettaHyperonFull.Core.MorkCodec
+module
+
+meta import MeTTailCore.Tools.ReprMatchers
+public import MettaHyperonFull.Core.MorkCodec
+
+@[expose] public section
 
 namespace Metta
 
@@ -26,13 +31,15 @@ inductive Code where
   | newVar : Code
   | varRef : Nat → Code
   | expr : List Code → Code
-  deriving Repr, BEq, Inhabited
+derive_repr_matchers _root_.Metta.MorkCompactCodec.Code
+deriving instance BEq, Inhabited for _root_.Metta.MorkCompactCodec.Code
 
 /-- Compact encoded atom plus its first-occurrence variable side table. -/
 structure EncodedAtom where
   code : Code
   vars : List VarName
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.MorkCompactCodec.EncodedAtom
+deriving instance BEq, Inhabited for _root_.Metta.MorkCompactCodec.EncodedAtom
 
 mutual
 

@@ -20,10 +20,15 @@ Open obligations: fuel is shared with the nested `collapse-bind` driver, so deep
   deplete the outer budget; on exhaustion, unfinished items surface as `StackOverflow` rather than
   resumable partial results.
 -/
-import MettaHyperonFull.Minimal.CaptureAvoidingFreshening
-import MettaHyperonFull.Core.Space
-import MettaHyperonFull.Core.Builtins
-import Std.Data.HashMap
+module
+
+meta import MeTTailCore.Tools.ReprMatchers
+public import MettaHyperonFull.Minimal.CaptureAvoidingFreshening
+public import MettaHyperonFull.Core.Space
+public import MettaHyperonFull.Core.Builtins
+public import Std.Data.HashMap
+
+@[expose] public section
 
 namespace Metta.Minimal
 open Metta
@@ -33,7 +38,8 @@ inductive Ret where
   | none_
   | chain
   | function
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.Minimal.Ret
+deriving instance BEq, Inhabited for _root_.Metta.Minimal.Ret
 
 /-- One stack frame: the atom being interpreted (or, when `fin`, the value being returned),
     its return handler, its variable scope, and a flag marking it finished. -/

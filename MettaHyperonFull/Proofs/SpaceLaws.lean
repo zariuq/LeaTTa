@@ -15,7 +15,11 @@ Main exports: Space.insert_contains_self, Space.query_insert_self, Space.removeO
   Space.equalityRules_insert_visible
 Open obligations: named-space and state-cell visibility are proved at the interpreter/world layer.
 -/
-import MettaHyperonFull.Proofs.Basic
+module
+
+public import MettaHyperonFull.Proofs.Basic
+
+@[expose] public section
 
 namespace Metta
 

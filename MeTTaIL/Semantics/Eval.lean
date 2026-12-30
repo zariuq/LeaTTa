@@ -19,7 +19,11 @@ Main exports: RewStepMany, RewStepMany.single, RewStepMany.trans, eval, IsNormal
 Open obligations: completeness (that the normalizer finds a normal form whenever one exists) needs a
   normalizing strategy (parallel-outermost) and is future work.
 -/
-import MeTTaIL.Semantics.Context
+module
+
+public import MeTTaIL.Semantics.Context
+
+@[expose] public section
 
 namespace MeTTaIL
 

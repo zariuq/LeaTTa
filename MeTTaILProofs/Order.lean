@@ -13,14 +13,19 @@ Purpose: A verified total order on the MeTTaIL term family, the foundation for c
   on a structurally smaller tail of the input (exactly Mathlib's `listDecode` shape); a constructor that
   carries a list of sub-terms uses a count prefix and reclaims its children from the front of the
   decoded suffix with `take`/`drop`. The order laws come for free from `Nat`.
-Imports: Mathlib, MeTTaIL.Syntax
+Imports: Mathlib.Logic.Equiv.List, Mathlib.Order.Basic, MeTTaIL.Syntax
 Trusted boundary: none (fully proved)
 Main exports: instances `Encodable DottedPath`, `LinearOrder DottedPath`, `Encodable Cat`,
   `LinearOrder Cat`, `Encodable Label`, `LinearOrder Label`, `Encodable AST`, `LinearOrder AST`.
 Open obligations: none
 -/
-import Mathlib
-import MeTTaIL.Syntax
+module
+
+public import Mathlib.Logic.Equiv.List
+public import Mathlib.Order.Basic
+public import MeTTaIL.Syntax
+
+@[expose] public section
 
 namespace MeTTaIL
 

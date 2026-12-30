@@ -17,7 +17,11 @@ Reference note: upstream Hyperon attaches a process-global numeric identity to `
 string, so alpha-renaming must explicitly avoid every live spelling to implement the same
 capture-avoiding intent.
 -/
-import MettaHyperonFull.Core.Matching
+module
+
+public import MettaHyperonFull.Core.Matching
+
+@[expose] public section
 
 namespace Metta.Minimal
 open Metta

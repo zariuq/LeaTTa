@@ -17,9 +17,13 @@ Trusted boundary: none (fully proved)
 Main exports: QState; bornProb, bornProb_nonneg, bornProb_sum, bornProb_le_one, interference.
 Open obligations: none
 -/
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Data.Complex.Basic
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 namespace MeTTaIL.MQ
 

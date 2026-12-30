@@ -58,7 +58,7 @@ mutual
       ∀ {z : FOTerm}, occurs x z = false → subst (single x u) z = z
     | .var y, h => by
         simp only [occurs, beq_eq_false_iff_ne, ne_eq] at h
-        simp only [subst, single, Function.update_apply, if_neg (fun he : y = x => h he.symm)]
+        simp only [subst, single, Function.update_apply, ite_eq_right (fun he : y = x => h he.symm)]
     | .app f args, h => by
         simp only [occurs] at h
         simp only [subst]; rw [substList_single_of_not_occurs h]
@@ -100,7 +100,7 @@ def Unifies (σ : Nat → FOTerm) (eqs : List (FOTerm × FOTerm)) : Prop :=
 
 /-- Binding a non-occurring variable leaves a different variable alone. -/
 theorem single_ne {x y : Nat} (u : FOTerm) (h : x ≠ y) : single x u y = .var y := by
-  simp [single, Function.update_apply, if_neg (fun he : y = x => h he.symm)]
+  simp [single, Function.update_apply, ite_eq_right (fun he : y = x => h he.symm)]
 
 /-- A substitution composed via `substComp` distributes over `subst`. -/
 theorem subst_substComp (σ' ρ : Nat → FOTerm) (z : FOTerm) :
@@ -520,9 +520,9 @@ theorem unify_complete : ∀ (eqs : List (FOTerm × FOTerm)) (θ : Nat → FOTer
       have hθrest : Unifies θ rest := fun e he => hθ e (by simp [he])
       by_cases hxy : x = y
       · obtain ⟨f, σ, hf⟩ := unify_complete rest θ hθrest
-        exact ⟨f + 1, σ, by simp only [unify]; rw [if_pos hxy]; exact hf⟩
+        exact ⟨f + 1, σ, by simp only [unify]; rw [ite_eq_left hxy]; exact hf⟩
       · obtain ⟨f, σ, hf⟩ := unify_complete _ θ (unifies_map_substEq hθrest hθst)
-        exact ⟨f + 1, substComp σ (single x (.var y)), by simp only [unify]; rw [if_neg hxy, hf]; rfl⟩
+        exact ⟨f + 1, substComp σ (single x (.var y)), by simp only [unify]; rw [ite_eq_right hxy, hf]; rfl⟩
   | (.var x, .app gs bs) :: rest, θ, hθ => by
       have hθst : subst θ (.var x) = subst θ (.app gs bs) := hθ (.var x, .app gs bs) (by simp)
       have hθrest : Unifies θ rest := fun e he => hθ e (by simp [he])
@@ -532,7 +532,7 @@ theorem unify_complete : ∀ (eqs : List (FOTerm × FOTerm)) (θ : Nat → FOTer
         | true => exact absurd (occurs_check_sound hθst hh) (by simp)
       obtain ⟨f, σ, hf⟩ := unify_complete _ θ (unifies_map_substEq hθrest hθst)
       exact ⟨f + 1, substComp σ (single x (.app gs bs)), by
-        simp only [unify]; rw [if_neg (by simp [hocc]), hf]; rfl⟩
+        simp only [unify]; rw [ite_eq_right (by simp [hocc]), hf]; rfl⟩
   | (.app fs as, .var y) :: rest, θ, hθ => by
       have hθst : subst θ (.app fs as) = subst θ (.var y) := hθ (.app fs as, .var y) (by simp)
       have hθrest : Unifies θ rest := fun e he => hθ e (by simp [he])
@@ -542,7 +542,7 @@ theorem unify_complete : ∀ (eqs : List (FOTerm × FOTerm)) (θ : Nat → FOTer
         | true => exact absurd (occurs_check_sound hθst.symm hh) (by simp)
       obtain ⟨f, σ, hf⟩ := unify_complete _ θ (unifies_map_substEq hθrest hθst.symm)
       exact ⟨f + 1, substComp σ (single y (.app fs as)), by
-        simp only [unify]; rw [if_neg (by simp [hocc]), hf]; rfl⟩
+        simp only [unify]; rw [ite_eq_right (by simp [hocc]), hf]; rfl⟩
   | (.app fs as, .app gs bs) :: rest, θ, hθ => by
       have hθst : subst θ (.app fs as) = subst θ (.app gs bs) := hθ (.app fs as, .app gs bs) (by simp)
       have hθrest : Unifies θ rest := fun e he => hθ e (by simp [he])
@@ -558,7 +558,7 @@ theorem unify_complete : ∀ (eqs : List (FOTerm × FOTerm)) (θ : Nat → FOTer
         · exact zip_unifies_of_substList hθst.2 e he
         · exact hθrest e he
       obtain ⟨f, σ, hf⟩ := unify_complete _ θ hθsub
-      exact ⟨f + 1, σ, by simp only [unify]; rw [if_pos hfg]; exact hf⟩
+      exact ⟨f + 1, σ, by simp only [unify]; rw [ite_eq_left hfg]; exact hf⟩
   termination_by eqs => (numVars eqs, sizeEqs eqs)
   decreasing_by
     · exact measure_lt (by

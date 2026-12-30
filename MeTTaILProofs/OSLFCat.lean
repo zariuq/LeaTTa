@@ -27,9 +27,13 @@ Main exports: dia_mono, dia_extensive, dia_idem, diaClosure, box_le_self, box_id
   spatial_mono, composeClosure, dia_disj, box_conj, spatial_disj_left (monotonicity of box is
   `OSLFRec.box_mono`)
 -/
-import MeTTaIL.Semantics.OSLF
-import Mathlib.Order.Closure
-import Mathlib.Order.FixedPoints
+module
+
+public import MeTTaIL.Semantics.OSLF
+public import Mathlib.Order.Closure
+public import Mathlib.Order.FixedPoints
+
+@[expose] public section
 
 namespace MeTTaIL.OSLF
 

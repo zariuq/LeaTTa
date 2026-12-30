@@ -14,7 +14,12 @@ Main exports: MorkSharded.ShardedSpace, ShardedSpace.toSpace, ShardedSpace.query
 Open obligations: this models finite shard semantics. Hash-prefix routing and parallel scheduling are
   implementation layers above it.
 -/
-import MettaHyperonFull.Core.MorkEncodedSpace
+module
+
+meta import MeTTailCore.Tools.ReprMatchers
+public import MettaHyperonFull.Core.MorkEncodedSpace
+
+@[expose] public section
 
 namespace Metta
 
@@ -23,7 +28,8 @@ namespace MorkSharded
 /-- A finite family of encoded-space shards. -/
 structure ShardedSpace where
   shards : List MorkEncodedSpace.EncodedSpace
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.MorkSharded.ShardedSpace
+deriving instance BEq, Inhabited for _root_.Metta.MorkSharded.ShardedSpace
 
 namespace ShardedSpace
 

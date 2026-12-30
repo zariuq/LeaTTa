@@ -13,7 +13,12 @@ Main exports: MorkMM2.ExecRule, MorkMM2.ExecState, MorkMM2.producedAtoms, MorkMM
 Open obligations: concrete encoded priority order, `I`/`,` and `O`/`,` parsing, and add/remove
   template effects are implementation layers above this semantic model.
 -/
-import MettaHyperonFull.Core.QueryBackend
+module
+
+meta import MeTTailCore.Tools.ReprMatchers
+public import MettaHyperonFull.Core.QueryBackend
+
+@[expose] public section
 
 namespace Metta
 
@@ -24,13 +29,15 @@ structure ExecRule where
   loc : Nat
   patterns : List Atom
   templates : List Atom
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.MorkMM2.ExecRule
+deriving instance BEq, Inhabited for _root_.Metta.MorkMM2.ExecRule
 
 /-- MM2 state split into ordinary facts and pending exec rules. -/
 structure ExecState where
   space : Space
   execs : List ExecRule
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.MorkMM2.ExecState
+deriving instance BEq, Inhabited for _root_.Metta.MorkMM2.ExecState
 
 /-- Rows produced by the serial conjunctive query for a rule. -/
 def rows (space : Space) (rule : ExecRule) : List Bindings :=

@@ -13,7 +13,11 @@ Main exports: World.setStore_visible, World.newSpace_visible, World.appendSpace_
 Open obligations: instruction-level add-atom/change-state visibility can cite these world laws and
   the corresponding `interpretStack1` cases.
 -/
-import MettaHyperonFull.Proofs.SpaceLaws
+module
+
+public import MettaHyperonFull.Proofs.SpaceLaws
+
+@[expose] public section
 
 namespace Metta
 open Metta.Minimal

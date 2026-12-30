@@ -13,7 +13,11 @@ Main exports: MorkNamedSpaces.NamedSpaces, NamedSpaces.empty, NamedSpaces.selfNa
 Open obligations: this is the backend-level visibility model. The minimal interpreter's `World`
   remains the executable runtime model for `&self`, tokens, imports, and state cells.
 -/
-import MettaHyperonFull.Core.MorkEncodedSpace
+module
+
+public import MettaHyperonFull.Core.MorkEncodedSpace
+
+@[expose] public section
 
 namespace Metta
 

@@ -21,9 +21,13 @@ Open obligations: relational completeness in the presence of premised (condition
   conditional-rewrite work, inherited from the base engine (Normal); the AC completeness here is stated
   for base redexes (`hasRedex`) under the coherence condition `CoherentAC`.
 -/
-import MeTTaIL.Semantics.Normal
-import MeTTaILProofs.AC
-import Mathlib.Logic.Relation
+module
+
+public import MeTTaIL.Semantics.Normal
+public import MeTTaILProofs.AC
+public import Mathlib.Logic.Relation
+
+@[expose] public section
 
 namespace MeTTaIL.AC
 

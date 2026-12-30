@@ -27,7 +27,12 @@ Main exports: Bindings.lookupVal_empty, Bindings.lookupVal_addValRaw_self,
 Open obligations: semantic permutation invariance and the general matcher transport theorem live at
   the representation-independent conformance layer.
 -/
-import MettaHyperonFull.Proofs.Substitution
+module
+
+public import Mathlib.Tactic.NormNum
+public import MettaHyperonFull.Proofs.Substitution
+
+@[expose] public section
 
 namespace Metta
 
@@ -209,14 +214,14 @@ theorem addEqRaw_of_mem (b : Bindings) (x y : VarName)
   unfold addEqRaw
   split
   · rfl
-  · exact if_pos found
+  · exact ite_eq_left found
 
 /-- A non-reflexive alias absent from the binding set is prepended exactly once. -/
 theorem addEqRaw_of_not_mem (b : Bindings) (x y : VarName)
     (different : x ≠ y) (absent : BindingRel.eq x y ∉ b) :
     addEqRaw b x y = BindingRel.eq x y :: b := by
   unfold addEqRaw
-  simp only [beq_eq_false_iff_ne.mpr different, Bool.false_eq_true, if_false]
+  simp only [beq_eq_false_iff_ne.mpr different, Bool.false_eq_true, ite_false]
   split
   · rename_i found
     obtain ⟨edge, member, edgeMatch⟩ := List.any_eq_true.mp found

@@ -16,7 +16,11 @@ Main exports: TypeEnv, TypeEnv.empty, TypeEnv.fromSpace, TypeEnv.typesOf, TypeEn
 Open obligations: subtyping is fuel-bounded, with `inherits` using a depth budget of 64, so very deep
   inheritance chains are not followed past that bound.
 -/
-import MettaHyperonFull.Core.Space
+module
+
+public import MettaHyperonFull.Core.Space
+
+@[expose] public section
 
 namespace Metta
 

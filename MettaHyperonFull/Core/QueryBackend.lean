@@ -15,7 +15,12 @@ Main exports: Capabilities, QueryResult, QueryBackend, QueryBackend.serialQueryM
 Open obligations: codec refinement, transaction laws, prepared-query equivalence, and sharding laws
   are stated in the roadmap and live above this core interface.
 -/
-import MettaHyperonFull.Core.Space
+module
+
+meta import MeTTailCore.Tools.ReprMatchers
+public import MettaHyperonFull.Core.Space
+
+@[expose] public section
 
 namespace Metta
 
@@ -26,7 +31,8 @@ structure Capabilities where
   transactions : Bool := false
   generations : Bool := false
   streaming : Bool := false
-  deriving BEq, Inhabited, Repr
+  deriving BEq, Inhabited
+derive_exposed_repr _root_.Metta.Capabilities
 
 namespace Capabilities
 
@@ -49,7 +55,8 @@ structure QueryResult where
   generation : Nat
   rows : List Bindings
   complete : Bool := true
-  deriving BEq, Inhabited, Repr
+  deriving BEq, Inhabited
+derive_exposed_repr _root_.Metta.QueryResult
 
 namespace QueryResult
 
@@ -115,7 +122,8 @@ end QueryBackend
 structure VersionedSpace where
   space : Space
   generation : Nat
-  deriving BEq, Inhabited, Repr
+  deriving BEq, Inhabited
+derive_exposed_repr _root_.Metta.VersionedSpace
 
 namespace VersionedSpace
 

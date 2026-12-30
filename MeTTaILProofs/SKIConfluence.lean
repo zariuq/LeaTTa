@@ -19,9 +19,12 @@ Trusted boundary: none (fully proved)
 Main exports: confluence; supporting results ParRed, ParRed.triangle, ParRed.diamond, CL.dev.
 Open obligations: none
 -/
+module
 
-import MeTTaIL.Calculi.SKI
-import Mathlib.Logic.Relation
+public import MeTTaIL.Calculi.SKI
+public import Mathlib.Logic.Relation
+
+@[expose] public section
 
 namespace MeTTaIL.SKI
 

@@ -153,7 +153,7 @@ mutual
       ∀ (i : Nat) (args : List AST), oneStepStratList (fun _ _ => true) p l i args = oneStepList p args
     | _, [] => rfl
     | i, a :: as => by
-        simp only [oneStepStratList, oneStepList, if_true, oneStepStrat_all p a,
+        simp only [oneStepStratList, oneStepList, ite_true, oneStepStrat_all p a,
           oneStepStratList_all p l (i + 1) as]
         cases oneStep p a <;> rfl
 end

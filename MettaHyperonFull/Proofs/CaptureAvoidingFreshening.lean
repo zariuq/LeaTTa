@@ -12,7 +12,12 @@ Main exports: captureAvoidingName_not_mem, captureAvoidingName_injective,
   freshenRuleAvoiding_vars_fresh, legacyFreshening_capture_drops_candidate_canary
 Open obligations: none
 -/
-import MettaHyperonFull.Proofs.BindingLaws
+module
+
+import all Init.Data.Repr
+public import MettaHyperonFull.Proofs.BindingLaws
+
+@[expose] public section
 
 namespace Metta.Minimal
 open Metta
@@ -83,8 +88,8 @@ theorem freshenRuleAvoiding_counter
     (freshenRuleAvoiding counter avoid lhs rhs).2 = counter + 1 := by
   by_cases h : ∃ v ∈ (freshenRule counter lhs rhs).1.vars ++
       (freshenRule counter lhs rhs).2.vars, v ∈ avoid
-  · rw [freshenRuleAvoiding, if_pos h]
-  · rw [freshenRuleAvoiding, if_neg h]
+  · rw [freshenRuleAvoiding, ite_eq_left h]
+  · rw [freshenRuleAvoiding, ite_eq_right h]
 
 /-- Compatibility branch: when the legacy spelling is already disjoint, the repaired operation
 returns that exact alpha-renaming and advances the counter once. -/
@@ -94,7 +99,7 @@ theorem freshenRuleAvoiding_eq_legacy
         (freshenRule counter lhs rhs).2.vars, v ∈ avoid) :
     freshenRuleAvoiding counter avoid lhs rhs =
       (freshenRule counter lhs rhs, counter + 1) := by
-  rw [freshenRuleAvoiding, if_neg hsafe]
+  rw [freshenRuleAvoiding, ite_eq_right hsafe]
 
 /-- The avoidance contract: no variable in either renamed rule side has a spelling in `avoid`. -/
 theorem freshenRuleAvoiding_vars_fresh
@@ -120,18 +125,18 @@ theorem freshenRuleAvoiding_vars_fresh
 /-! The following two canaries expose the capability change directly. The first records the old
 counter-suffix collision; the second requires the repaired operation to reject that visible name. -/
 
-private def freshnessCollisionPattern : Atom :=
+def freshnessCollisionPattern : Atom :=
   .expr [.sym "f", .var "x"]
 
-private def freshnessCollisionIncoming : Bindings :=
+def freshnessCollisionIncoming : Bindings :=
   [BindingRel.val "x#0" (.sym "b")]
 
-private def freshnessCollisionQuery : Atom :=
+def freshnessCollisionQuery : Atom :=
   .expr [.sym "f", .sym "a"]
 
 /-- The candidate operation used before capture-avoiding freshening was introduced. Kept locally so
 the negative canary states the former runtime failure without keeping that behavior in production. -/
-private def legacyQueryOpItemsOfRule (prev : Stack) (toEval : Atom)
+def legacyQueryOpItemsOfRule (prev : Stack) (toEval : Atom)
     (b : Bindings) (counter : Nat) (p : Atom × Atom) : List Item :=
   let (lhs', rhs') := freshenRule counter p.1 p.2
   (matchAtoms lhs' toEval).flatMap fun mb =>

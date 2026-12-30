@@ -17,7 +17,11 @@ Main exports: AST.matchPat, AST.subst1, AST.inst, applyBaseRewrite, baseReducts
 Open obligations: the equations are stored on the presentation but are not yet reflected in any
   reduction relation.
 -/
-import MeTTaIL.Theory.Ops
+module
+
+public import MeTTaIL.Theory.Ops
+
+@[expose] public section
 
 namespace MeTTaIL
 

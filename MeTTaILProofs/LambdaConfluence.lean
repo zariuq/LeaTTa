@@ -17,9 +17,13 @@ Main exports: confluence; supporting results ParRed, par_subst, par_triangle, pa
   reflTransGen_step_eq_par.
 Open obligations: none
 -/
-import MeTTaIL.Calculi.Lambda
-import Mathlib.Logic.Relation
-import Mathlib.Tactic.SplitIfs
+module
+
+public import MeTTaIL.Calculi.Lambda
+public import Mathlib.Logic.Relation
+public import Mathlib.Tactic.SplitIfs
+
+@[expose] public section
 
 namespace MeTTaIL.STLC
 
@@ -58,7 +62,7 @@ theorem shift_subst_le (b : Tm) :
   | var i =>
       intro c j s hcj
       simp only [subst, shift]
-      split_ifs <;> simp only [shift, subst] <;> (try split_ifs) <;>
+      split_ifs <;> simp only [shift, subst] <;> split_ifs <;>
         first | rfl | (exfalso; omega) | (congr 1; omega)
   | lam ty body ih =>
       intro c j s hcj
@@ -79,7 +83,7 @@ theorem shift_subst_ge (b : Tm) :
   | var i =>
       intro c j s hjc
       simp only [subst, shift]
-      split_ifs <;> simp only [shift, subst] <;> (try split_ifs) <;>
+      split_ifs <;> simp only [shift, subst] <;> split_ifs <;>
         first | rfl | (exfalso; omega) | (congr 1; omega)
   | lam ty body ih =>
       intro c j s hjc

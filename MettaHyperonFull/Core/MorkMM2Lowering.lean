@@ -15,7 +15,12 @@ Main exports: MorkMM2Lowering.ExecPlan, MorkMM2Lowering.lowerExec?,
 Open obligations: external non-ACT source and sink resources and the byte-level path ordering used by
   the concrete MORK trie remain implementation refinements above this pure model.
 -/
-import MettaHyperonFull.Core.MorkMM2
+module
+
+meta import MeTTailCore.Tools.ReprMatchers
+public import MettaHyperonFull.Core.MorkMM2
+
+@[expose] public section
 
 namespace Metta
 
@@ -25,7 +30,8 @@ namespace MorkMM2Lowering
 inductive ListSide where
   | source
   | template
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.MorkMM2Lowering.ListSide
+deriving instance BEq, Inhabited for _root_.Metta.MorkMM2Lowering.ListSide
 
 /-- Recognized list heads in MM2 source and template positions. -/
 inductive ListMode where
@@ -33,7 +39,8 @@ inductive ListMode where
   | sourceList
   | outputList
   | other : Atom → ListMode
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.MorkMM2Lowering.ListMode
+deriving instance BEq, Inhabited for _root_.Metta.MorkMM2Lowering.ListMode
 
 /-- A lowered source factor. Path-like sources contribute reference `Space` query patterns. -/
 inductive SourceKind where
@@ -43,7 +50,8 @@ inductive SourceKind where
   | equation : Atom → Atom → SourceKind
   | inequality : Atom → Atom → SourceKind
   | other : Atom → SourceKind
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.MorkMM2Lowering.SourceKind
+deriving instance BEq, Inhabited for _root_.Metta.MorkMM2Lowering.SourceKind
 
 /-- A lowered template effect. Other effects are recorded but do not mutate the reference `Space`. -/
 inductive TemplateEffect where
@@ -51,14 +59,16 @@ inductive TemplateEffect where
   | remove : Atom → TemplateEffect
   | act : Atom → Atom → TemplateEffect
   | other : Atom → TemplateEffect
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.MorkMM2Lowering.TemplateEffect
+deriving instance BEq, Inhabited for _root_.Metta.MorkMM2Lowering.TemplateEffect
 
 /-- One source factor with its position in the source list. -/
 structure LoweredSource where
   index : Nat
   term : Atom
   kind : SourceKind
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.MorkMM2Lowering.LoweredSource
+deriving instance BEq, Inhabited for _root_.Metta.MorkMM2Lowering.LoweredSource
 
 /-- One template effect with the metadata used by the MORK planner. -/
 structure LoweredEffect where
@@ -68,7 +78,8 @@ structure LoweredEffect where
   bindingSensitive : Bool
   addsExec : Bool
   laterStepOutput : Bool
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.MorkMM2Lowering.LoweredEffect
+deriving instance BEq, Inhabited for _root_.Metta.MorkMM2Lowering.LoweredEffect
 
 /-- Summary counters for one lowered `exec` atom. -/
 structure ExecSummary where
@@ -82,7 +93,8 @@ structure ExecSummary where
   bindingInsensitiveEffects : Nat
   addedExecs : Nat
   laterStepOutputs : Nat
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.MorkMM2Lowering.ExecSummary
+deriving instance BEq, Inhabited for _root_.Metta.MorkMM2Lowering.ExecSummary
 
 /-- Lowered view of one MM2 `exec` atom. -/
 structure ExecPlan where
@@ -93,13 +105,15 @@ structure ExecPlan where
   sources : List LoweredSource
   effects : List LoweredEffect
   summary : ExecSummary
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.MorkMM2Lowering.ExecPlan
+deriving instance BEq, Inhabited for _root_.Metta.MorkMM2Lowering.ExecPlan
 
 /-- A reference-space mutation induced by a lowered template effect. -/
 inductive SpaceOp where
   | add : Atom → SpaceOp
   | remove : Atom → SpaceOp
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.MorkMM2Lowering.SpaceOp
+deriving instance BEq, Inhabited for _root_.Metta.MorkMM2Lowering.SpaceOp
 
 /-- Classify a source or template list head. -/
 def listMode (side : ListSide) (head : Atom) : ListMode :=

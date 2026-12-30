@@ -13,7 +13,12 @@ Trusted boundary: none
 Main exports: EvalStatus, EvalStatus.toAtom
 Open obligations: none
 -/
-import MettaHyperonFull.Core.Atom
+module
+
+meta import MeTTailCore.Tools.ReprMatchers
+public import MettaHyperonFull.Core.Atom
+
+@[expose] public section
 
 namespace Metta
 
@@ -25,7 +30,8 @@ inductive EvalStatus where
   | empty : EvalStatus
   | notReducible : Atom → EvalStatus
   | error : Atom → String → EvalStatus
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.EvalStatus
+deriving instance BEq, Inhabited for _root_.Metta.EvalStatus
 
 /-- Reify an `EvalStatus` back into the atom that represents it: a value as itself, `empty` as the
     `Empty` symbol, `notReducible` as its atom, and `error` as `(Error a "msg")`. -/

@@ -13,7 +13,9 @@ Trusted boundary: none (fully proved)
 Main exports: AlphaEq, alphaEq_equivalence, alphaSetoid, AlphaEq.size_eq, alphaEq_iff_eq_of_closed
 Open obligations: none
 -/
-import MettaHyperonFull.Proofs.Basic
+module
+
+public import MettaHyperonFull.Proofs.Basic
 
 /-!
 # Metatheory: α-equivalence
@@ -43,6 +45,8 @@ Boolean is the correct decision procedure for `AlphaEq` on the float-free fragme
 propositional relation is an equivalence relation unconditionally. Hyperon inherits the same
 host-float behavior, so the propositional form is faithful to the implementation.
 -/
+
+@[expose] public section
 
 namespace Metta
 

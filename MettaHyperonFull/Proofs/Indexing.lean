@@ -15,7 +15,9 @@ Main exports: matchAtoms_headKey, headKey_some, matchAll_nil, matchAll_fst, matc
 Open obligations: none. The syntactic companion characterising MinEnv.candidates is in
   IndexingComplete.lean.
 -/
-import MettaHyperonFull.Proofs.Basic
+module
+
+public import MettaHyperonFull.Proofs.Basic
 
 /-!
 # Metatheory: first-argument rule indexing is sound
@@ -45,6 +47,8 @@ Note on `matchAtomsWith`: the `gnd`-free reasoning needs `Atom`'s `==` to *reduc
 why the kernel uses a hand-written structural `BEq Atom` (`Core/Atom.lean`) rather than the
 derived one (the derived instance is well-founded and opaque even to `decide`).
 -/
+
+@[expose] public section
 
 namespace Metta
 open Metta.Minimal

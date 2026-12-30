@@ -21,7 +21,11 @@ Main exports: Reduces, PremisesHold, ReducesMany, ReducesMany.trans, reduces_bas
 Open obligations: the converse of the soundness theorem (completeness, that every reduction is produced
   by the matcher) is not proved.
 -/
-import MeTTaIL.Semantics.Reduce
+module
+
+public import MeTTaIL.Semantics.Reduce
+
+@[expose] public section
 
 namespace MeTTaIL
 

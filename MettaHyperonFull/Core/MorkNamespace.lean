@@ -13,7 +13,12 @@ Main exports: MorkNamespace.DecodedVar, MorkNamespace.decodeVar
 Open obligations: rendering these structured variables back to concrete `VarName` strings with an
   injective printer is a later integration layer.
 -/
-import MettaHyperonFull.Core.MorkCodec
+module
+
+meta import MeTTailCore.Tools.ReprMatchers
+public import MettaHyperonFull.Core.MorkCodec
+
+@[expose] public section
 
 namespace Metta
 
@@ -23,7 +28,8 @@ namespace MorkNamespace
 inductive DecodedVar where
   | query : VarName → DecodedVar
   | data : Nat → Nat → Nat → DecodedVar
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.MorkNamespace.DecodedVar
+deriving instance BEq, Inhabited for _root_.Metta.MorkNamespace.DecodedVar
 
 /-- Decode one variable key from a MORK query result.
 

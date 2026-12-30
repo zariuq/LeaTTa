@@ -14,7 +14,12 @@ Main exports: MorkDecodedBindings.DecodedBindingRel, MorkDecodedBindings.Decoded
 Open obligations: string rendering is deliberately outside this layer. A later runtime boundary may
   add an injective renderer if a `VarName`-only API requires it.
 -/
-import MettaHyperonFull.Core.MorkNamespace
+module
+
+meta import MeTTailCore.Tools.ReprMatchers
+public import MettaHyperonFull.Core.MorkNamespace
+
+@[expose] public section
 
 namespace Metta
 
@@ -24,7 +29,8 @@ namespace MorkDecodedBindings
 inductive DecodedBindingRel where
   | val : MorkNamespace.DecodedVar → Atom → DecodedBindingRel
   | eq : MorkNamespace.DecodedVar → MorkNamespace.DecodedVar → DecodedBindingRel
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.MorkDecodedBindings.DecodedBindingRel
+deriving instance BEq, Inhabited for _root_.Metta.MorkDecodedBindings.DecodedBindingRel
 
 abbrev DecodedBindings := List DecodedBindingRel
 

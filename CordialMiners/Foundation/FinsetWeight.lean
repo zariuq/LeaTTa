@@ -63,7 +63,7 @@ theorem found_05_weighted_overlap [DecidableEq P] (w : P → Weight) {C A B : Fi
   unfold thresholdPassed at hA hB
   have key2 : wt w (A ∪ B) * θ.den + wt w (A ∩ B) * θ.den
             = wt w A * θ.den + wt w B * θ.den := by
-    rw [← add_mul, ← add_mul, found_04_weight_inclusion_exclusion]
+    rw [← Nat.add_mul, ← Nat.add_mul, found_04_weight_inclusion_exclusion]
   have hud : wt w (A ∪ B) * θ.den ≤ wt w C * θ.den := by
     gcongr
     exact found_03_weight_mono w (Finset.union_subset hAC hBC)

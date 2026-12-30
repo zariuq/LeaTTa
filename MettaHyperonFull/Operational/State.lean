@@ -14,9 +14,14 @@ Main exports: State, State.empty, State.pushWork, State.pushOutput, State.addKb,
   State.trace, ResourceToken, RuntimeConfig
 Open obligations: none
 -/
-import MettaHyperonFull.Core.Space
-import MettaHyperonFull.Core.Grounding
-import MettaHyperonFull.Core.Builtins
+module
+
+meta import MeTTailCore.Tools.ReprMatchers
+public import MettaHyperonFull.Core.Space
+public import MettaHyperonFull.Core.Grounding
+public import MettaHyperonFull.Core.Builtins
+
+@[expose] public section
 
 namespace Metta
 
@@ -30,7 +35,8 @@ structure State where
   work : Space
   output : Space
   history : List Atom := []
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.State
+deriving instance BEq, Inhabited for _root_.Metta.State
 
 namespace State
 
@@ -54,7 +60,8 @@ end State
 structure ResourceToken where
   principalHash : String
   energy : Int
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.ResourceToken
+deriving instance BEq, Inhabited for _root_.Metta.ResourceToken
 
 structure RuntimeConfig where
   fuel : Nat := 256

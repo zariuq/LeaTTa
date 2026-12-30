@@ -15,7 +15,11 @@ Main exports: tokenize, parseFloat?, parseAtomToken, parseTokens, parseProgram
 Open obligations: float literals are IEEE 64-bit doubles, so values like `0.1` carry the usual binary
   rounding.
 -/
-import MettaHyperonFull.Core.Atom
+module
+
+public import MettaHyperonFull.Core.Atom
+
+@[expose] public section
 
 namespace Metta.Runtime
 open Metta

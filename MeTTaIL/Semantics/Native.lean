@@ -17,7 +17,11 @@ Main exports: Denotational.StepTranslation, Denotational.StepTranslation.bisimil
 Open obligations: instantiate this boundary for concrete native MeTTaIL carriers, then connect those
   instances to the rho/RSpace desugaring and the knotted-topos behaviour object.
 -/
-import MeTTaIL.Semantics.Denotational
+module
+
+public import MeTTaIL.Semantics.Denotational
+
+@[expose] public section
 
 namespace MeTTaIL
 namespace Denotational

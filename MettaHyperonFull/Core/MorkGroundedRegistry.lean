@@ -15,7 +15,12 @@ Main exports: MorkGroundedRegistry.HostHandle, MorkGroundedRegistry.Registry,
 Open obligations: actual host mutation is outside Lean. This model only states the pure lookup/filter
   contract at the boundary.
 -/
-import MettaHyperonFull.Core.MorkGroundedFilter
+module
+
+meta import MeTTailCore.Tools.ReprMatchers
+public import MettaHyperonFull.Core.MorkGroundedFilter
+
+@[expose] public section
 
 namespace Metta
 
@@ -24,7 +29,8 @@ namespace MorkGroundedRegistry
 /-- Stable runtime handle for a mutable grounded atom. -/
 structure HostHandle where
   id : Nat
-  deriving Repr, BEq, Inhabited
+derive_exposed_repr _root_.Metta.MorkGroundedRegistry.HostHandle
+deriving instance BEq, Inhabited for _root_.Metta.MorkGroundedRegistry.HostHandle
 
 /-- Pure read view of the host registry. -/
 structure Registry where
