@@ -17,8 +17,12 @@ Main exports: GroundMatcher, Bindings.addVarBinding, Bindings.addVarEquality, Bi
   matchAtomsWith, matchAll, matchAtoms, bindingsToSubst, instantiate
 Open obligations: none
 -/
-import MettaHyperonFull.Core.Unification
-import MettaHyperonFull.Core.Bindings
+module
+
+public import MettaHyperonFull.Core.Unification
+public import MettaHyperonFull.Core.Bindings
+
+@[expose] public section
 
 namespace Metta
 

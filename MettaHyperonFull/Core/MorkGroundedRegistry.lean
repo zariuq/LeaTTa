@@ -15,7 +15,11 @@ Main exports: MorkGroundedRegistry.HostHandle, MorkGroundedRegistry.Registry,
 Open obligations: actual host mutation is outside Lean. This model only states the pure lookup/filter
   contract at the boundary.
 -/
-import MettaHyperonFull.Core.MorkGroundedFilter
+module
+
+public import MettaHyperonFull.Core.MorkGroundedFilter
+
+@[expose] public section
 
 namespace Metta
 

@@ -13,7 +13,11 @@ Trusted boundary: none
 Main exports: GroundMode, Grounding, GroundingTable, GroundingTable.lookup, callGrounded
 Open obligations: none
 -/
-import MettaHyperonFull.Core.Types
+module
+
+public import MettaHyperonFull.Core.Types
+
+@[expose] public section
 
 namespace Metta
 

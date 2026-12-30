@@ -15,7 +15,11 @@ Main exports: MorkMM2Lowering.ExecPlan, MorkMM2Lowering.lowerExec?,
 Open obligations: external non-ACT source and sink resources and the byte-level path ordering used by
   the concrete MORK trie remain implementation refinements above this pure model.
 -/
-import MettaHyperonFull.Core.MorkMM2
+module
+
+public import MettaHyperonFull.Core.MorkMM2
+
+@[expose] public section
 
 namespace Metta
 

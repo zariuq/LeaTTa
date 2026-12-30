@@ -99,9 +99,9 @@ mutual
         have hcong : ACEqC acOp (.sexp l (canonCList acOp args)) (.sexp l args) :=
           ACEqC.sexpCongr acOp (canonCList_sound args)
         by_cases hac : acOp l
-        · rw [if_pos hac]
+        · rw [ite_eq_left hac]
           exact (ACEqC.permC hac (sortMS_perm (canonCList acOp args))).trans hcong
-        · rw [if_neg hac]; exact hcong
+        · rw [ite_eq_right hac]; exact hcong
   theorem canonCList_sound : (ts : List AST) → List.Forall₂ (ACEqC acOp) (canonCList acOp ts) ts
     | [] => List.Forall₂.nil
     | a :: as => List.Forall₂.cons (canonC_sound a) (canonCList_sound as)
@@ -115,7 +115,7 @@ theorem canonC_complete {s t : AST} (h : ACEqC acOp s t) : canonC acOp s = canon
   | symm _ ih => exact ih.symm
   | trans _ _ ih1 ih2 => exact ih1.trans ih2
   | @permC l args args' hac hperm =>
-      rw [canonC_sexp, canonC_sexp, if_pos hac, if_pos hac, canonCList_eq_map, canonCList_eq_map]
+      rw [canonC_sexp, canonC_sexp, ite_eq_left hac, ite_eq_left hac, canonCList_eq_map, canonCList_eq_map]
       rw [sortMS_perm_eq (hperm.map (canonC acOp))]
   | @argCong l pre a a' post _ ih =>
       rw [canonC_sexp, canonC_sexp, canonCList_eq_map, canonCList_eq_map,

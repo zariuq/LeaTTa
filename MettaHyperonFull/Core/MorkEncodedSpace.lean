@@ -14,8 +14,12 @@ Main exports: MorkEncodedSpace.EncodedSpace, EncodedSpace.toSpace, EncodedSpace.
 Open obligations: concrete PathMap lookup, prepared queries, sharding, mutable grounded post-filters,
   and MM2 exec effects are later layers over this decoded-observation model.
 -/
-import MettaHyperonFull.Core.QueryBackend
-import MettaHyperonFull.Core.MorkCodec
+module
+
+public import MettaHyperonFull.Core.QueryBackend
+public import MettaHyperonFull.Core.MorkCodec
+
+@[expose] public section
 
 namespace Metta
 

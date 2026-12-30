@@ -9,7 +9,7 @@ For the concepts themselves, read the [documentation](Home).
 ## Toolchain
 
 - **elan** manages the Lean toolchain. The exact version is pinned in `lean-toolchain`
-  (`leanprover/lean4:v4.31.0`). elan reads that file automatically.
+  (`leanprover/lean4:v4.36.0`). elan reads that file automatically.
 - **lake** is the build tool. `lake build LeaTTa` builds just the interpreter binary,
   `lake build` builds everything including the metatheory, and `lake exe cache get`
   fetches prebuilt Mathlib oleans so you do not compile Mathlib yourself.

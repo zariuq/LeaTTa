@@ -17,6 +17,9 @@ Trusted boundary: human-reviewed spec
 Main exports: DottedPath, Cat, Label, Item, Rule, AST, Equation, Hyp, Rewrite, RewriteDecl, Presentation
 Open obligations: none
 -/
+module
+
+@[expose] public section
 
 namespace MeTTaIL
 

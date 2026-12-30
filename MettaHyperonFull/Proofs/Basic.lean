@@ -14,8 +14,11 @@ Main exports: Atom.recAux, Atom.StructurallyReflexive, Atom.MatchReflexive, rena
   size_renameVars
 Open obligations: none
 -/
-import Mathlib
-import MettaHyperonFull
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Group.List
+public import Mathlib.Algebra.Order.Group.Nat
+public import MettaHyperonFull
 
 /-!
 # Metatheory infrastructure
@@ -29,17 +32,19 @@ case one may assume the motive for every immediate sub-atom. It is tagged
 `@[induction_eliminator]` so plain `induction a` uses it everywhere downstream.
 -/
 
+@[expose] public section
+
 namespace Metta
 
 namespace Atom
 
+-- Keep this proposition-valued induction eliminator as a definition.
+set_option linter.defProp false in
 /-- Structural induction for the nested inductive `Atom`: to prove `motive a` for every `a`,
 handle the four constructors, and in the `expr` case assume `motive` for each immediate
 sub-atom. Tagged `@[induction_eliminator]`, so `induction a` uses it. Terminates because every
 sub-atom is strictly smaller in `Atom.size` (`_ha : a ∈ xs` is used in `decreasing_by`). -/
--- `nolint defLemma`: although `motive`-valued, `recAux` is an *eliminator* (tagged
--- `induction_eliminator`), so `def` rather than `theorem` is the correct form here.
-@[elab_as_elim, induction_eliminator, nolint defLemma]
+@[elab_as_elim, induction_eliminator]
 def recAux {motive : Atom → Prop}
     (sym : ∀ s, motive (Atom.sym s))
     (var : ∀ v, motive (Atom.var v))

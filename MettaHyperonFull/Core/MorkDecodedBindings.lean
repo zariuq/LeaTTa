@@ -14,7 +14,11 @@ Main exports: MorkDecodedBindings.DecodedBindingRel, MorkDecodedBindings.Decoded
 Open obligations: string rendering is deliberately outside this layer. A later runtime boundary may
   add an injective renderer if a `VarName`-only API requires it.
 -/
-import MettaHyperonFull.Core.MorkNamespace
+module
+
+public import MettaHyperonFull.Core.MorkNamespace
+
+@[expose] public section
 
 namespace Metta
 

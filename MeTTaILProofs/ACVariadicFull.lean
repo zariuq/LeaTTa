@@ -95,12 +95,12 @@ lemma canonACList_eq_map (ts : List AST) : canonACList acOp ts = ts.map (canonAC
 lemma canonAC_node {l : Label} (hac : acOp l = true) (args : List AST) :
     canonAC acOp (.sexp l args) = .sexp l (sortMS ((canonACList acOp args).flatMap (flatV l))) := by
   show (if acOp l then _ else _) = _
-  rw [if_pos hac]
+  rw [ite_eq_left hac]
 
 lemma canonAC_node_neg {l : Label} (hac : ¬ acOp l = true) (args : List AST) :
     canonAC acOp (.sexp l args) = .sexp l (canonACList acOp args) := by
   show (if acOp l then _ else _) = _
-  rw [if_neg hac]
+  rw [ite_eq_right hac]
 
 /-! ## Soundness -/
 
@@ -121,7 +121,7 @@ lemma flatMap_flatV_sound {l : Label} (hac : acOp l = true) :
             by_cases hlm : l = m
             · subst hlm
               simpa using (ACEqAC.flatten (l := l) [] as hac).symm
-            · simp only [if_neg hlm]; exact ACEqAC.refl _
+            · simp only [ite_eq_right hlm]; exact ACEqAC.refl _
         | var x => exact ACEqAC.refl _
         | subst b r v => exact ACEqAC.refl _
       exact hi.trans hii

@@ -16,7 +16,11 @@ Main exports: WorldDelta, DirectiveObservation, observedEnv, observeQuery,
 Open obligations: richer trace-sensitive observations can extend this record when a theorem needs
   step-by-step evidence.
 -/
-import MettaHyperonFull.Minimal.Stdlib
+module
+
+public import MettaHyperonFull.Minimal.Stdlib
+
+@[expose] public section
 
 namespace Metta.Minimal
 open Metta

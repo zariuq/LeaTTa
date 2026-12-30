@@ -13,7 +13,11 @@ Main exports: MorkCompactCodec.Code, MorkCompactCodec.EncodedAtom, MorkCompactCo
 Open obligations: this models the compact variable trace. Concrete byte values and long tags remain
   below this proof-facing representation.
 -/
-import MettaHyperonFull.Core.MorkCodec
+module
+
+public import MettaHyperonFull.Core.MorkCodec
+
+@[expose] public section
 
 namespace Metta
 

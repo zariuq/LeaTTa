@@ -14,7 +14,11 @@ Main exports: MorkSharded.ShardedSpace, ShardedSpace.toSpace, ShardedSpace.query
 Open obligations: this models finite shard semantics. Hash-prefix routing and parallel scheduling are
   implementation layers above it.
 -/
-import MettaHyperonFull.Core.MorkEncodedSpace
+module
+
+public import MettaHyperonFull.Core.MorkEncodedSpace
+
+@[expose] public section
 
 namespace Metta
 

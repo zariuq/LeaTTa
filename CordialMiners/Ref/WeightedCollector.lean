@@ -68,7 +68,7 @@ theorem cert_04_step_inv (S : CommitteeSnapshot P) (ok : P → Bool) {st : WCert
       · show st.accWeight + S.weight p = wt S.weight (insert p st.signers)
         rw [hacc]
         simp only [wt, Finset.sum_insert hpne]
-        ring
+        exact Nat.add_comm _ _
       · intro hd
         exact (thresholdPassedBool_iff _ _ _).mp hd
     · exact ⟨hsub, hacc, himp⟩

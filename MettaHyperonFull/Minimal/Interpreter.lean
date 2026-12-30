@@ -20,10 +20,14 @@ Open obligations: fuel is shared with the nested `collapse-bind` driver, so deep
   deplete the outer budget; on exhaustion, unfinished items surface as `StackOverflow` rather than
   resumable partial results.
 -/
-import MettaHyperonFull.Minimal.CaptureAvoidingFreshening
-import MettaHyperonFull.Core.Space
-import MettaHyperonFull.Core.Builtins
-import Std.Data.HashMap
+module
+
+public import MettaHyperonFull.Minimal.CaptureAvoidingFreshening
+public import MettaHyperonFull.Core.Space
+public import MettaHyperonFull.Core.Builtins
+public import Std.Data.HashMap
+
+@[expose] public section
 
 namespace Metta.Minimal
 open Metta

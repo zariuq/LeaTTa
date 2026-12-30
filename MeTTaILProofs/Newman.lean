@@ -16,8 +16,12 @@ Main exports: Joinable, LocallyConfluent, Confluent, newman, rewStep_confluent_o
 Open obligations: deciding local confluence by critical-pair analysis is the remaining step toward an
   automatic confluence check.
 -/
-import Mathlib.Logic.Relation
-import MeTTaIL.Semantics.Context
+module
+
+public import Mathlib.Logic.Relation
+public import MeTTaIL.Semantics.Context
+
+@[expose] public section
 
 namespace MeTTaIL
 

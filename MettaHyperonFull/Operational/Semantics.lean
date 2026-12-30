@@ -17,8 +17,12 @@ Open obligations: `call-native` has no dispatch table here, so native-function a
   the equality-rule case; on fuel exhaustion, `runFuel` returns the state with no halt-versus-cutoff
   signal.
 -/
-import MettaHyperonFull.Operational.State
-import MettaHyperonFull.Core.Builtins
+module
+
+public import MettaHyperonFull.Operational.State
+public import MettaHyperonFull.Core.Builtins
+
+@[expose] public section
 
 namespace Metta
 

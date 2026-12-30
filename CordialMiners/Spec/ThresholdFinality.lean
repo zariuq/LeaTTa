@@ -43,7 +43,7 @@ theorem cert_06_no_conflicting_threshold_finals
     have h1 : wt S.weight (S.committee \ honest) * S.threshold.den
               < wt S.weight (c.signers ∩ c'.signers) * S.threshold.den :=
       sub_lt_of hByz hover
-    exact lt_of_mul_lt_mul_right h1 (Nat.zero_le _)
+    exact Nat.lt_of_mul_lt_mul_right h1
   -- So the overlap cannot lie entirely in the non-honest set: it contains an honest signer.
   have hne : (c.signers ∩ c'.signers ∩ honest).Nonempty := by
     rcases (c.signers ∩ c'.signers ∩ honest).eq_empty_or_nonempty with hemp | hne

@@ -15,7 +15,12 @@ Main exports: interpretStack1_deterministic, interpretFuel_deterministic, mettaE
   interpretFuel_nil, interpretFuel_zero_cons, interpretFuel_done, cartesian_cons, cartesian_length
 Open obligations: none
 -/
-import MettaHyperonFull.Proofs.Basic
+module
+
+public import Mathlib.Algebra.Group.Action.Defs
+public import MettaHyperonFull.Proofs.Basic
+
+@[expose] public section
 
 /-!
 # Metatheory: the abstract machine is deterministic

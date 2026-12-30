@@ -18,8 +18,12 @@ Main exports: LawfulBEq and DecidableEq instances for Cat, AST, Presentation, an
   AST.eq_of_beq, Presentation.beq_refl, Presentation.eq_of_beq.
 Open obligations: none
 -/
-import MeTTaIL.Syntax
-import Mathlib.Tactic
+module
+
+public import MeTTaIL.Syntax
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace MeTTaIL
 

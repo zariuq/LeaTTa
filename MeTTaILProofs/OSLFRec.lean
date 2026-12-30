@@ -21,8 +21,12 @@ Main exports: box_mono, nu, nu_unfold, le_nu, alwaysBox, alwaysBox_unfold, alway
   alwaysBox_coind, alwaysBox_preserved
 Open obligations: the full 2-categorical distributive-law derivation remains future work.
 -/
-import MeTTaIL.Semantics.OSLF
-import Mathlib.Order.FixedPoints
+module
+
+public import MeTTaIL.Semantics.OSLF
+public import Mathlib.Order.FixedPoints
+
+@[expose] public section
 
 namespace MeTTaIL.OSLF
 

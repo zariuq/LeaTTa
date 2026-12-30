@@ -15,7 +15,11 @@ Main exports: Unify.decomposeEq, Unify.decomposeList, Unify.decomposeAll,
   Unify.aliasConstraints, Unify.aliasTrace, Unify.unifyRounds, Unify.unifyTop
 Open obligations: none
 -/
-import MettaHyperonFull.Core.Substitution
+module
+
+public import MettaHyperonFull.Core.Substitution
+
+@[expose] public section
 
 namespace Metta
 

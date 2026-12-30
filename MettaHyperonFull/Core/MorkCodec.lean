@@ -16,7 +16,11 @@ Open obligations: this is a logical codec model, not the concrete PathMap byte t
   identity, live-value filtering, NewVar/VarRef prefix-extension proofs, and encoded-backend query
   refinement are stated above this layer.
 -/
-import MettaHyperonFull.Core.Atom
+module
+
+public import MettaHyperonFull.Core.Atom
+
+@[expose] public section
 
 namespace Metta
 

@@ -14,7 +14,11 @@ Main exports: MorkGroundedFilter.MutableGrounded, MorkGroundedFilter.LiveRef,
 Open obligations: connecting this abstract filter to concrete grounded host handles is a runtime
   integration layer.
 -/
-import MettaHyperonFull.Core.Matching
+module
+
+public import MettaHyperonFull.Core.Matching
+
+@[expose] public section
 
 namespace Metta
 

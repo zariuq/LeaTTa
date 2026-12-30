@@ -14,7 +14,11 @@ Trusted boundary: human-reviewed spec
 Main exports: transitionCost, affordable, debit, ResourceState, resourceStep?
 Open obligations: none
 -/
-import MettaHyperonFull.Operational.Semantics
+module
+
+public import MettaHyperonFull.Operational.Semantics
+
+@[expose] public section
 
 namespace Metta
 

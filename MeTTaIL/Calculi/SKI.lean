@@ -19,6 +19,9 @@ Main exports: CL, Ty, Step, HasTy, preservation
 Open obligations: the full modal hypercube typing for binder calculi (the RHO calculus) is left open by
   the source notes; the determinate, binder-free case is what is proved here.
 -/
+module
+
+@[expose] public section
 
 namespace MeTTaIL.SKI
 

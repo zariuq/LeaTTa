@@ -14,7 +14,11 @@ Main exports: MorkPrepared.Snapshot, MorkPrepared.PreparedQuery, MorkPrepared.sn
 Open obligations: this models the semantic contract of snapshots and prepared queries, not the
   concrete byte buffer reuse in the Rust runtime.
 -/
-import MettaHyperonFull.Core.MorkEncodedSpace
+module
+
+public import MettaHyperonFull.Core.MorkEncodedSpace
+
+@[expose] public section
 
 namespace Metta
 

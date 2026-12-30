@@ -14,7 +14,11 @@ Main exports: Subst, Subst.empty, Subst.lookup, Subst.erase, Subst.extend, Subst
   Subst.compose
 Open obligations: none
 -/
-import MettaHyperonFull.Core.Bindings
+module
+
+public import MettaHyperonFull.Core.Bindings
+
+@[expose] public section
 
 namespace Metta
 

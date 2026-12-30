@@ -18,6 +18,10 @@ Main exports: VarName, StoredGround, StoredAtom, StoredBinding, Ground, Atom, At
   Atom.args?, Atom.size, Atom.vars
 Open obligations: none
 -/
+module
+
+@[expose] public section
+
 namespace Metta
 
 /-- Names of MeTTa variables, without the leading `$`. -/

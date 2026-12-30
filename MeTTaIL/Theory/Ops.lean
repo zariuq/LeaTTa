@@ -19,7 +19,11 @@ Main exports: distinct, Rule.nonTerminalItems, Rule.mentionedCats, Equation.labe
   Presentation.union, Presentation.inter, Presentation.diff, DottedPath.baseName, Rewrite.premises
 Open obligations: none
 -/
-import MeTTaIL.Syntax
+module
+
+public import MeTTaIL.Syntax
+
+@[expose] public section
 
 namespace MeTTaIL
 

@@ -13,7 +13,11 @@ Trusted boundary: none
 Main exports: EvalStatus, EvalStatus.toAtom
 Open obligations: none
 -/
-import MettaHyperonFull.Core.Atom
+module
+
+public import MettaHyperonFull.Core.Atom
+
+@[expose] public section
 
 namespace Metta
 

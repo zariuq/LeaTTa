@@ -1,6 +1,7 @@
 -- SPDX-FileCopyrightText: 2026 MesTTo
 -- SPDX-License-Identifier: Apache-2.0
 
+import Std.Data.String.ToNat
 import MettaHyperonFull.Proofs.CaptureAvoidingFreshening
 
 /-!

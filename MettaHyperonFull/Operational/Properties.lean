@@ -18,7 +18,11 @@ Main exports: mem_equalityReductions, equalityStep_eq_none_iff, firedReducts, me
   resourceStep?_energy_nonincreasing
 Open obligations: none
 -/
-import MettaHyperonFull.Operational.ResourceBounded
+module
+
+public import MettaHyperonFull.Operational.ResourceBounded
+
+@[expose] public section
 
 namespace Metta
 

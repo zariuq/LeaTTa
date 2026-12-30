@@ -17,7 +17,11 @@ Main exports: hasRedex, hasRedexList, oneStep_isSome_eq_hasRedex, oneStepList_is
 Open obligations: none for base rewriting; completeness in the presence of premised (conditional)
   rules is part of the conditional-rewrite work.
 -/
-import MeTTaIL.Semantics.Eval
+module
+
+public import MeTTaIL.Semantics.Eval
+
+@[expose] public section
 
 namespace MeTTaIL
 

@@ -40,7 +40,7 @@ theorem mem_distinct_foldl {α : Type} [BEq α] [LawfulBEq α] (x : α) :
       by_cases h : acc.contains y
       · -- `y` already present, so the accumulator is unchanged.
         have hy : y ∈ acc := by simpa using h
-        rw [if_pos h]
+        rw [ite_eq_left h]
         constructor
         · rintro (hacc | hys)
           · exact Or.inl hacc
@@ -51,7 +51,7 @@ theorem mem_distinct_foldl {α : Type} [BEq α] [LawfulBEq α] (x : α) :
             · exact Or.inl hy
             · exact Or.inr hys
       · -- `y` is new, so it gets appended to the accumulator.
-        rw [if_neg h]
+        rw [ite_eq_right h]
         rw [List.mem_append]
         constructor
         · rintro ((hacc | hsingle) | hys)
@@ -82,9 +82,9 @@ theorem nodup_distinct_foldl {α : Type} [BEq α] [LawfulBEq α] :
   | y :: ys, acc, h => by
       simp only [List.foldl_cons]
       by_cases hy : acc.contains y
-      · rw [if_pos hy]
+      · rw [ite_eq_left hy]
         exact nodup_distinct_foldl ys acc h
-      · rw [if_neg hy]
+      · rw [ite_eq_right hy]
         have hmem : y ∉ acc := by simpa using hy
         have happ : (acc ++ [y]).Nodup := by
           rw [List.nodup_append]

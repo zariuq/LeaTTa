@@ -26,8 +26,12 @@ Open obligations: none here. Variadic (`n`-ary) AC operators are in `MeTTaILProo
   (commutative) and `MeTTaILProofs.ACVariadicFull` (full AC). The one-step engine modulo AC is built on
   this canonical form in `MeTTaILProofs.ACEngine`, and Church-Rosser modulo AC in `MeTTaILProofs.ACNormal`.
 -/
-import Mathlib.Data.List.Sort
-import MeTTaILProofs.Order
+module
+
+public import Mathlib.Data.List.Sort
+public import MeTTaILProofs.Order
+
+@[expose] public section
 
 namespace MeTTaIL.AC
 
@@ -122,7 +126,7 @@ lemma flat_other (l m : Label) {args : List AST} (h : ∀ a b, args = [a, b] →
 /-- Flattening a binary node whose label is not `l` leaves it as a single leaf. -/
 lemma flat_node_ne {l m : Label} (hlm : ¬ l = m) (a b : AST) :
     flat l (.sexp m [a, b]) = [.sexp m [a, b]] := by
-  simp only [flat]; exact if_neg hlm
+  simp only [flat]; exact ite_eq_right hlm
 
 /-- `flat` never returns the empty list. -/
 lemma flat_ne_nil (l : Label) (t : AST) : flat l t ≠ [] := by
@@ -364,7 +368,7 @@ lemma canon_sexp (acOp : Label → Bool) (l : Label) (args : List AST) :
 /-- `canonNode` on an `acOp` label with two arguments. -/
 lemma canonNode_pair (acOp : Label → Bool) {l : Label} (hac : acOp l = true) (a b : AST) :
     canonNode acOp l [a, b] = rebuild l (sortMS (flat l a ++ flat l b)) := by
-  unfold canonNode; rw [if_pos hac]
+  unfold canonNode; rw [ite_eq_left hac]
 
 /-- The canonical form of an AC binary node: canonicalise the arguments, flatten, sort, rebuild. -/
 lemma canon_pair (acOp : Label → Bool) {l : Label} (hac : acOp l = true) (x y : AST) :
@@ -394,13 +398,13 @@ lemma canonNode_sound (acOp : Label → Bool) {l : Label} {cargs args : List AST
     ACEq acOp (canonNode acOp l cargs) (.sexp l args) := by
   unfold canonNode
   by_cases hac : acOp l = true
-  · rw [if_pos hac]
+  · rw [ite_eq_left hac]
     match cargs, h with
     | [a, b], h => exact (canon_acnode_core acOp hac a b).trans (ACEq.sexpCongr acOp h)
     | [], h => exact ACEq.sexpCongr acOp h
     | [_], h => exact ACEq.sexpCongr acOp h
     | _ :: _ :: _ :: _, h => exact ACEq.sexpCongr acOp h
-  · rw [if_neg hac]
+  · rw [ite_eq_right hac]
     exact ACEq.sexpCongr acOp h
 
 mutual

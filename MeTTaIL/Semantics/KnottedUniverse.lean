@@ -26,9 +26,13 @@ Open obligations: instantiate ReflectiveUniverse with the knotted topos, prove t
   functor has the intended final coalgebra there, and connect the resulting denotation to the
   MeTTaIL-to-rho operational correspondence.
 -/
-import MeTTaIL.Semantics.Denotational
-import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
-import Mathlib.Logic.Equiv.Basic
+module
+
+public import MeTTaIL.Semantics.Denotational
+public import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
+public import Mathlib.Logic.Equiv.Basic
+
+@[expose] public section
 
 namespace MeTTaIL
 namespace KnottedUniverse

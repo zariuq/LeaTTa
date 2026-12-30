@@ -20,9 +20,13 @@ Open obligations: none. The correspondence covers the reduct-set core on the sym
   rule-variable freshening, ambient-binding merge, and loop-pruning are abstracted out of KernelStep
   by design, and runtime additions to &self are outside its scope, as the scope note records.
 -/
-import MettaHyperonFull.Proofs.IndexingComplete
-import MettaHyperonFull.Operational.Properties
-import Mathlib.Logic.Relation
+module
+
+public import MettaHyperonFull.Proofs.IndexingComplete
+public import MettaHyperonFull.Operational.Properties
+public import Mathlib.Logic.Relation
+
+@[expose] public section
 
 /-!
 # Interpreter ↔ specification correspondence for the QUERY step

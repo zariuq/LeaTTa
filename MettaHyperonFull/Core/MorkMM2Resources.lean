@@ -14,7 +14,11 @@ Main exports: MorkMM2Resources.ResourceStore, MorkMM2Resources.ExecResourceState
 Open obligations: concrete ACT mmap loading/dumping, resource locking, Z3/WASM/native resources, and
   resource error/cancellation behavior remain host-runtime refinements.
 -/
-import MettaHyperonFull.Core.MorkMM2Lowering
+module
+
+public import MettaHyperonFull.Core.MorkMM2Lowering
+
+@[expose] public section
 
 namespace Metta
 

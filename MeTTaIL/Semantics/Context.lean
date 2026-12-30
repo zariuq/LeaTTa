@@ -20,7 +20,11 @@ Main exports: RewStep, oneStep, oneStepList, reduces_of_mem_baseReducts, oneStep
 Open obligations: completeness (that `oneStep` finds a redex whenever one exists) holds for left-normal
   orthogonal systems; the general normalizing strategy (parallel-outermost) is future work.
 -/
-import MeTTaIL.Semantics.Relation
+module
+
+public import MeTTaIL.Semantics.Relation
+
+@[expose] public section
 
 namespace MeTTaIL
 

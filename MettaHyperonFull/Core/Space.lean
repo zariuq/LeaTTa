@@ -14,7 +14,11 @@ Main exports: Space, Space.empty, Space.singleton, Space.insert, Space.append, S
   Space.removeOne, Space.query, Space.transform, Space.typeAssignments, Space.equalityRules
 Open obligations: none
 -/
-import MettaHyperonFull.Core.Matching
+module
+
+public import MettaHyperonFull.Core.Matching
+
+@[expose] public section
 
 namespace Metta
 

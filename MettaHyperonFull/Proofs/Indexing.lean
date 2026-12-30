@@ -15,7 +15,11 @@ Main exports: matchAtoms_headKey, headKey_some, matchAll_nil, matchAll_fst, matc
 Open obligations: none. The syntactic companion characterising MinEnv.candidates is in
   IndexingComplete.lean.
 -/
-import MettaHyperonFull.Proofs.Basic
+module
+
+public import MettaHyperonFull.Proofs.Basic
+
+@[expose] public section
 
 /-!
 # Metatheory: first-argument rule indexing is sound

@@ -26,8 +26,12 @@ Main exports: FOTerm, Pos, subAt, repAt, Parallel, subAt_repAt_parallel, repAt_r
 Open obligations: the completeness direction of the Critical Pair Lemma and a unification procedure to
   compute and decide critical pairs (so `CPJ` could be discharged automatically) are future work.
 -/
-import Mathlib.Tactic
-import MeTTaILProofs.Newman
+module
+
+public import Mathlib.Tactic
+public import MeTTaILProofs.Newman
+
+@[expose] public section
 
 namespace MeTTaIL.CP
 
@@ -114,9 +118,9 @@ theorem subAt_repAt_parallel : ∀ {p q : Pos}, Parallel p q → ∀ (t a : FOTe
                   rw [repAt_valid hai, subAt_app_cons, subAt_app_cons, List.getElem?_set]
                   by_cases hij : i = j
                   · subst hij
-                    rw [if_pos rfl, if_pos (lt_of_getElem?_some hai), hai]
+                    rw [ite_eq_left rfl, ite_eq_left (lt_of_getElem?_some hai), hai]
                     exact subAt_repAt_parallel hpq.tail s a
-                  · rw [if_neg hij]
+                  · rw [ite_eq_right hij]
 
 /-- Replacements at parallel positions commute. -/
 theorem repAt_repAt_parallel : ∀ {p q : Pos}, Parallel p q → ∀ (t a b : FOTerm),
@@ -292,7 +296,7 @@ theorem rstep_context_gen {R : List (FOTerm × FOTerm)} {t : FOTerm} {p : Pos} {
 theorem rstepMany_context {R : List (FOTerm × FOTerm)} {t : FOTerm} {p : Pos} {s s' : FOTerm}
     (h : subAt t p = some s) (hsteps : Relation.ReflTransGen (Rstep R) s s') :
     Relation.ReflTransGen (Rstep R) (repAt t p s) (repAt t p s') :=
-  Relation.ReflTransGen.lift (repAt t p ·) (fun _ _ hst => rstep_context_gen h hst) hsteps
+  Relation.ReflTransGen.lift (repAt t p ·) (fun _ _ hst => rstep_context_gen h hst) _ _ hsteps
 
 /-! ### Reducing every copy of a variable
 
@@ -454,7 +458,7 @@ mutual
       ∀ {t : FOTerm}, notInVar x t → subst (Function.update σ x v) t = subst σ t
     | .var y, h => by
         simp only [notInVar] at h
-        simp only [subst, Function.update_apply, if_neg h]
+        simp only [subst, Function.update_apply, ite_eq_right h]
     | .app f args, h => by
         simp only [notInVar] at h
         simp only [subst, substList_update_notIn h]
@@ -583,7 +587,7 @@ theorem localConfluence_var_case {R : List (FOTerm × FOTerm)} (hll : LeftLinear
   have hinner : Rstep R (θ1 x) (repAt (θ1 x) q (subst θ2 r2)) := rstep_context hq hrule2
   have hjoin :=
     localConfluence_variable (σ := θ1) (σ' := Function.update θ1 x (repAt (θ1 x) q (subst θ2 r2)))
-      hm1 (fun y hy => by rw [Function.update_apply, if_neg hy])
+      hm1 (fun y hy => by rw [Function.update_apply, ite_eq_right hy])
       (by simpa using Relation.ReflTransGen.single hinner)
   have heq : repAt (subst θ1 l1) (ov ++ q) (subst θ2 r2)
       = subst (Function.update θ1 x (repAt (θ1 x) q (subst θ2 r2))) l1 := by

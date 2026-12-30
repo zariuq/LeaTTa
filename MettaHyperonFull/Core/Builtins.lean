@@ -18,7 +18,11 @@ Main exports: Builtins.toInt?, Builtins.toBool?, Builtins.toFloat?, Builtins.int
   Builtins.minMaxAtom, Builtins.indexAtom, Builtins.table
 Open obligations: none
 -/
-import MettaHyperonFull.Core.Grounding
+module
+
+public import MettaHyperonFull.Core.Grounding
+
+@[expose] public section
 
 namespace Metta
 

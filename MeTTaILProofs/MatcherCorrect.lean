@@ -526,7 +526,7 @@ mutual
             have ht' : t' = AST.inst σ (.var (.base x)) :=
               hc x t' (by unfold bndLookup; rw [hfx]; rfl)
             refine ⟨bnds0, ?_, hc⟩
-            simp only [AST.matchPat]; rw [hfx]; simp only [ht', beq_self_eq_true, if_true]
+            simp only [AST.matchPat]; rw [hfx]; simp only [ht', beq_self_eq_true, ite_true]
         | none =>
             refine ⟨(x, AST.inst σ (.var (.base x))) :: bnds0, ?_, ?_⟩
             · simp only [AST.matchPat]; rw [hfx]
@@ -538,12 +538,12 @@ mutual
     | .sexp l args, bnds0, hc => by
         obtain ⟨bnds, hb, hcb⟩ := matchPatList_instStruct_complete hc
         refine ⟨bnds, ?_, hcb⟩
-        simp only [AST.instStruct, AST.matchPat, beq_self_eq_true, if_true]; exact hb
+        simp only [AST.instStruct, AST.matchPat, beq_self_eq_true, ite_true]; exact hb
     | .subst pb pr pv, bnds0, hc => by
         obtain ⟨bnds1, hb1, hc1⟩ := matchPat_instStruct_complete (lhs := pb) hc
         obtain ⟨bnds, hb, hc2⟩ := matchPat_instStruct_complete (lhs := pr) hc1
         refine ⟨bnds, ?_, hc2⟩
-        simp only [AST.instStruct, AST.matchPat, beq_self_eq_true, if_true]; rw [hb1]; exact hb
+        simp only [AST.instStruct, AST.matchPat, beq_self_eq_true, ite_true]; rw [hb1]; exact hb
   /-- The argument-list version. -/
   theorem matchPatList_instStruct_complete {σ : List (String × AST)} :
       ∀ {args : List AST} {bnds0 : List (String × AST)}, CompatS σ bnds0 →

@@ -18,41 +18,45 @@ Open obligations: none
 -/
 
 -- Faithful foundation: the object language the assembly is built on.
-import MettaHyperonFull.Core.Atom
-import MettaHyperonFull.Core.Pretty
-import MettaHyperonFull.Core.Result
-import MettaHyperonFull.Core.Bindings
-import MettaHyperonFull.Core.Substitution
-import MettaHyperonFull.Core.Alpha
-import MettaHyperonFull.Core.FreeVars
-import MettaHyperonFull.Core.Unification
-import MettaHyperonFull.Core.Matching
-import MettaHyperonFull.Core.Space
-import MettaHyperonFull.Core.QueryBackend
-import MettaHyperonFull.Core.MorkCodec
-import MettaHyperonFull.Core.MorkCompactCodec
-import MettaHyperonFull.Core.MorkEncodedSpace
-import MettaHyperonFull.Core.MorkNamespace
-import MettaHyperonFull.Core.MorkDecodedBindings
-import MettaHyperonFull.Core.MorkPrepared
-import MettaHyperonFull.Core.MorkSharded
-import MettaHyperonFull.Core.MorkNamedSpaces
-import MettaHyperonFull.Core.MorkGroundedFilter
-import MettaHyperonFull.Core.MorkGroundedRegistry
-import MettaHyperonFull.Core.MorkMM2
-import MettaHyperonFull.Core.MorkMM2Lowering
-import MettaHyperonFull.Core.MorkMM2Resources
-import MettaHyperonFull.Core.Types
-import MettaHyperonFull.Core.Grounding
-import MettaHyperonFull.Core.HostLaws
-import MettaHyperonFull.Core.Builtins
+module
+
+public import MettaHyperonFull.Core.Atom
+public import MettaHyperonFull.Core.Pretty
+public import MettaHyperonFull.Core.Result
+public import MettaHyperonFull.Core.Bindings
+public import MettaHyperonFull.Core.Substitution
+public import MettaHyperonFull.Core.Alpha
+public import MettaHyperonFull.Core.FreeVars
+public import MettaHyperonFull.Core.Unification
+public import MettaHyperonFull.Core.Matching
+public import MettaHyperonFull.Core.Space
+public import MettaHyperonFull.Core.QueryBackend
+public import MettaHyperonFull.Core.MorkCodec
+public import MettaHyperonFull.Core.MorkCompactCodec
+public import MettaHyperonFull.Core.MorkEncodedSpace
+public import MettaHyperonFull.Core.MorkNamespace
+public import MettaHyperonFull.Core.MorkDecodedBindings
+public import MettaHyperonFull.Core.MorkPrepared
+public import MettaHyperonFull.Core.MorkSharded
+public import MettaHyperonFull.Core.MorkNamedSpaces
+public import MettaHyperonFull.Core.MorkGroundedFilter
+public import MettaHyperonFull.Core.MorkGroundedRegistry
+public import MettaHyperonFull.Core.MorkMM2
+public import MettaHyperonFull.Core.MorkMM2Lowering
+public import MettaHyperonFull.Core.MorkMM2Resources
+public import MettaHyperonFull.Core.Types
+public import MettaHyperonFull.Core.Grounding
+public import MettaHyperonFull.Core.HostLaws
+public import MettaHyperonFull.Core.Builtins
 
 -- Parser: text to atoms.
-import MettaHyperonFull.Runtime.Parser
+public import MettaHyperonFull.Runtime.Parser
 
 -- The faithful core: minimal MeTTa interpreter (assembly) plus the stdlib written over it.
-import MettaHyperonFull.Minimal.Interpreter
-import MettaHyperonFull.Minimal.Stdlib
-import MettaHyperonFull.Minimal.Observation
+public import MettaHyperonFull.Minimal.Interpreter
+public import MettaHyperonFull.Minimal.Stdlib
+public import MettaHyperonFull.Minimal.Observation
+
+@[expose] public section
 
 -- `Operational.*` is its own verified `lean_lib «Operational»` target; see the header above.

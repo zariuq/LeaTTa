@@ -13,7 +13,11 @@ Trusted boundary: none
 Main exports: Pretty.joinSep, Pretty.ground, Pretty.atom, Pretty.atoms, the ToString Atom instance
 Open obligations: none
 -/
-import MettaHyperonFull.Core.Atom
+module
+
+public import MettaHyperonFull.Core.Atom
+
+@[expose] public section
 
 namespace Metta
 

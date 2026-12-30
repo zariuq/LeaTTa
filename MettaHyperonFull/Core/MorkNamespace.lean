@@ -13,7 +13,11 @@ Main exports: MorkNamespace.DecodedVar, MorkNamespace.decodeVar
 Open obligations: rendering these structured variables back to concrete `VarName` strings with an
   injective printer is a later integration layer.
 -/
-import MettaHyperonFull.Core.MorkCodec
+module
+
+public import MettaHyperonFull.Core.MorkCodec
+
+@[expose] public section
 
 namespace Metta
 

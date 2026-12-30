@@ -83,8 +83,8 @@ theorem freshenRuleAvoiding_counter
     (freshenRuleAvoiding counter avoid lhs rhs).2 = counter + 1 := by
   by_cases h : ∃ v ∈ (freshenRule counter lhs rhs).1.vars ++
       (freshenRule counter lhs rhs).2.vars, v ∈ avoid
-  · rw [freshenRuleAvoiding, if_pos h]
-  · rw [freshenRuleAvoiding, if_neg h]
+  · rw [freshenRuleAvoiding, ite_eq_left h]
+  · rw [freshenRuleAvoiding, ite_eq_right h]
 
 /-- Compatibility branch: when the legacy spelling is already disjoint, the repaired operation
 returns that exact alpha-renaming and advances the counter once. -/
@@ -94,7 +94,7 @@ theorem freshenRuleAvoiding_eq_legacy
         (freshenRule counter lhs rhs).2.vars, v ∈ avoid) :
     freshenRuleAvoiding counter avoid lhs rhs =
       (freshenRule counter lhs rhs, counter + 1) := by
-  rw [freshenRuleAvoiding, if_neg hsafe]
+  rw [freshenRuleAvoiding, ite_eq_right hsafe]
 
 /-- The avoidance contract: no variable in either renamed rule side has a spelling in `avoid`. -/
 theorem freshenRuleAvoiding_vars_fresh

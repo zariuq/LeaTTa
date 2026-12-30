@@ -17,8 +17,12 @@ Main exports: Denotational.NativeSurface, Denotational.NativeSurface.Reading,
 Open obligations: instantiate the surface with a real GF or MeTTaIL parser, connect constructor
   predicates to the native type checker, and connect the query/evidence layer to the world model.
 -/
-import MeTTaIL.Semantics.Native
-import Mathlib.Order.GaloisConnection.Basic
+module
+
+public import MeTTaIL.Semantics.Native
+public import Mathlib.Order.GaloisConnection.Basic
+
+@[expose] public section
 
 namespace MeTTaIL
 namespace Denotational

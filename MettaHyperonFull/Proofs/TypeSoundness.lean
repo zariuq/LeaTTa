@@ -623,7 +623,7 @@ no "untyped gap": an undeclared symbol gets `%Undefined%`, an application its in
 or `%Undefined%`, never the empty set. (Proved by the generated functional-induction principle.) -/
 theorem getTypes_ne_nil (env : MinEnv) (a : Atom) : getTypes env a ≠ [] := by
   fun_induction getTypes env a <;>
-    simp_all <;> (try split) <;> simp_all <;> (try split) <;> simp_all
+    simp_all <;> split <;> simp_all <;> split <;> simp_all
 
 /-- A contiguous run of `Atom` formals accepts every corresponding argument without changing the
 private type theory or accumulating latent failures.  The theorem is index-parametric so callers

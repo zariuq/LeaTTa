@@ -15,7 +15,11 @@ Main exports: Capabilities, QueryResult, QueryBackend, QueryBackend.serialQueryM
 Open obligations: codec refinement, transaction laws, prepared-query equivalence, and sharding laws
   are stated in the roadmap and live above this core interface.
 -/
-import MettaHyperonFull.Core.Space
+module
+
+public import MettaHyperonFull.Core.Space
+
+@[expose] public section
 
 namespace Metta
 

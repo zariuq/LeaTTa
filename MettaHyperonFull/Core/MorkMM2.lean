@@ -13,7 +13,11 @@ Main exports: MorkMM2.ExecRule, MorkMM2.ExecState, MorkMM2.producedAtoms, MorkMM
 Open obligations: concrete encoded priority order, `I`/`,` and `O`/`,` parsing, and add/remove
   template effects are implementation layers above this semantic model.
 -/
-import MettaHyperonFull.Core.QueryBackend
+module
+
+public import MettaHyperonFull.Core.QueryBackend
+
+@[expose] public section
 
 namespace Metta
 
